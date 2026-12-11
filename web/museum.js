@@ -45,7 +45,7 @@ function restoreRoute() {
   if (page === 'ai') checkArti();
 }
 
-function theme(){S.dark=!S.dark;persist();nav()}function pick(i,p='book'){wi=i;tab=0;hero=0;go(p)}function selectWork(){return `<select id="workselect" aria-label="Произведение" onchange="wi=+this.value;hero=0;quiz=null;render();focusWorkSelect()">${W.map((w,i)=>`<option value="${i}" ${wi===i?'selected':''}>${esc(w.title)}</option>`).join('')}</select>`}const D=[['чело','лоб','архаизмы','сущ.','Он нахмурил чело.','Он нахмурил лоб.','👤'],['очи','глаза','архаизмы','сущ., мн. ч.','Она закрыла очи.','Она закрыла глаза.','👁️'],['десница','правая рука','архаизмы','сущ.','Он поднял десницу.','Он поднял правую руку.','✋'],['перст','палец','архаизмы','сущ.','Он указал перстом.','Он указал пальцем.','☝️'],['ланиты','щёки','архаизмы','сущ., мн. ч.','Ланиты покраснели.','Щёки покраснели.','🌹'],['боярин','представитель высшей знати в Древней Руси и Русском государстве','историзмы','сущ.','Боярин прибыл ко двору.','Знатный человек прибыл ко двору.','🏰'],['стольник','придворный чин в Русском государстве','историзмы','сущ.','Стольник служил при дворе.','Придворный служил при дворе.','📜'],['бить баклуши','бездельничать','фразеологизмы','устойчивое выражение','Хватит бить баклуши.','Хватит бездельничать.','🪵'],['кафтан','старинная верхняя одежда','предметы прошлого','сущ.','Он надел кафтан.','Он надел старинную верхнюю одежду.','🧥'],['клавесин','старинный клавишный музыкальный инструмент','слова из произведений','сущ.','Музыкант играл на клавесине.','Музыкант играл на клавишном инструменте.','🎹'],['кюй','инструментальная музыкальная пьеса в казахской традиции','слова из произведений','сущ.','Музыкант исполнил кюй.','Музыкант исполнил музыкальную пьесу.','🪕'],['метафора','перенос значения по сходству','литературные термины','сущ.','Золотые руки — метафора.','Так говорят об умелом человеке.','✒️'],['ветрило','парус','архаизмы','сущ.','На мачте подняли ветрило.','На мачте подняли парус.','⛵']];const cats=['Архаизмы','Историзмы','Фразеологизмы','Предметы прошлого','Слова из произведений','Моя коллекция'];const forms={'очами':1,'очей':1,'оком':1,'око':1,'челом':0,'десницей':2,'перстом':3,'ланитами':4,'кафтаном':8,'клавесине':9};function wordCard(i){let d=D[i];return `<div class="wordcard"><div class="eyebrow">Карточка № ${String(i+1).padStart(3,'0')} • ${d[2]}</div><div class="row"><span style="font-size:65px">${d[6]}</span><h2>${d[0]}</h2></div><h3>${d[1]}</h3><p>Начальная форма: ${i===1?'око':d[0]} · ${d[3]}</p><p><b>Пример:</b> ${d[4]}</p><p><b>Простыми словами:</b> ${d[5]}</p><p class="muted">Учебная демонстрационная карточка; пример составлен для тренировки. Полная база Викисловарь / Kaikki пока не подключена.</p><div class="row">${btn('＋ Сохранить',`saveWord(${i})`)}${btn('Объясни, Арти',`explain(${i})`,'ghost')}${btn('Следующее слово',`nextWord(${i})`,'ghost')}</div><div id="explanation"></div></div>`}function nextWord(i){word=(i+1)%D.length;go('dict')}function saveWord(i){S.words[i]=S.words[i]||'Новое';persist();let el=$('explanation');if(el)el.textContent='✓ Слово сохранено в дневнике.';else render()}function explain(i){$('explanation').textContent='Учебная справка (не ИИ): '+D[i][5]}function searchWord(){let q=$('searchword').value.trim().toLowerCase();let i=D.findIndex(d=>d[0]===q);if(i<0)i=forms[q]??-1;$('wordresult').innerHTML=i<0?'<p>В демонстрационной коллекции такого слова нет. Полный словарь будет подключён отдельно.</p>':wordCard(i)}function openDrawer(i){if(i===5){go('words');return}cat=i;word=D.findIndex(d=>d[2]===cats[i].toLowerCase());render()}function markRead(){if(!S.read.includes(wi))S.read.push(wi);persist();render()}function bookTab(i){tab=i;render();document.querySelectorAll('.ribbons button')[i]?.focus()}const tabs=['Содержание','Герои','Об авторе','Тема и идея','Анализ','Читать','Арти'];
+function theme(){S.dark=!S.dark;persist();nav()}function pick(i,p='book'){wi=i;tab=0;hero=0;go(p)}function selectWork(){return `<select id="workselect" aria-label="Произведение" onchange="wi=+this.value;hero=0;quiz=null;render();focusWorkSelect()">${W.map((w,i)=>`<option value="${i}" ${wi===i?'selected':''}>${esc(w.title)}</option>`).join('')}</select>`}const D=[['чело','лоб','архаизмы','сущ.','Он нахмурил чело.','Он нахмурил лоб.','👤'],['очи','глаза','архаизмы','сущ., мн. ч.','Она закрыла очи.','Она закрыла глаза.','👁️'],['десница','правая рука','архаизмы','сущ.','Он поднял десницу.','Он поднял правую руку.','✋'],['перст','палец','архаизмы','сущ.','Он указал перстом.','Он указал пальцем.','☝️'],['ланиты','щёки','архаизмы','сущ., мн. ч.','Ланиты покраснели.','Щёки покраснели.','🌹'],['боярин','представитель высшей знати в Древней Руси и Русском государстве','историзмы','сущ.','Боярин прибыл ко двору.','Знатный человек прибыл ко двору.','🏰'],['стольник','придворный чин в Русском государстве','историзмы','сущ.','Стольник служил при дворе.','Придворный служил при дворе.','📜'],['бить баклуши','бездельничать','фразеологизмы','устойчивое выражение','Хватит бить баклуши.','Хватит бездельничать.','🪵'],['кафтан','старинная верхняя одежда','предметы прошлого','сущ.','Он надел кафтан.','Он надел старинную верхнюю одежду.','🧥'],['клавесин','старинный клавишный музыкальный инструмент','слова из произведений','сущ.','Музыкант играл на клавесине.','Музыкант играл на клавишном инструменте.','🎹'],['кюй','инструментальная музыкальная пьеса в казахской традиции','слова из произведений','сущ.','Музыкант исполнил кюй.','Музыкант исполнил музыкальную пьесу.','🪕'],['метафора','перенос значения по сходству','литературные термины','сущ.','Золотые руки — метафора.','Так говорят об умелом человеке.','✒️'],['ветрило','парус','архаизмы','сущ.','На мачте подняли ветрило.','На мачте подняли парус.','⛵']];const cats=['Архаизмы','Историзмы','Фразеологизмы','Предметы прошлого','Слова из произведений','Моя коллекция'];const forms={'очами':1,'очей':1,'оком':1,'око':1,'челом':0,'десницей':2,'перстом':3,'ланитами':4,'кафтаном':8,'клавесине':9};function wordCard(i){let d=D[i];return `<div class="wordcard"><div class="eyebrow">Карточка № ${String(i+1).padStart(3,'0')} • ${d[2]}</div><div class="row"><span style="font-size:65px">${d[6]}</span><h2>${d[0]}</h2></div><h3>${d[1]}</h3><p>Начальная форма: ${i===1?'око':d[0]} · ${d[3]}</p><p><b>Пример:</b> ${d[4]}</p><p><b>Простыми словами:</b> ${d[5]}</p><p class="muted">Учебная карточка. Пример составлен для тренировки.</p><div class="row">${btn('＋ Сохранить',`saveWord(${i})`)}${btn('Объясни, Арти',`explain(${i})`,'ghost')}${btn('Следующее слово',`nextWord(${i})`,'ghost')}</div><div id="explanation"></div></div>`}function nextWord(i){word=(i+1)%D.length;dictionaryLookup.search=null;go('dict')}function saveWord(i){const key=D[i][7]?'book:'+dictionaryKey(D[i][0]):String(i);S.words[key]??='Новое';persist();let el=$('explanation');if(el)el.textContent='✓ Слово сохранено в дневнике.';else render()}function explain(i){$('explanation').textContent='Учебная справка (не ИИ): '+D[i][5]}function openDrawer(i){if(i===5){go('words');return}cat=i;word=D.findIndex(d=>d[2]===cats[i].toLowerCase());dictionaryLookup.search=null;render()}function markRead(){if(!S.read.includes(wi))S.read.push(wi);persist();render()}function bookTab(i){tab=i;render();document.querySelectorAll('.ribbons button')[i]?.focus()}const tabs=['Содержание','Герои','Об авторе','Тема и идея','Анализ','Читать','Арти'];
 function focusWorkSelect() {
   $('workselect').focus();
 }
@@ -189,7 +189,7 @@ function render(enter=false){nav();let w=W[wi],out='';switch(page){case 'home':
   case 'heroes':out=guide(w.map_title === 'Карта образов' ? 'Галерея образов' : 'Галерея оживших героев','Учебные характеристики')+selectWork()+`<div class="gallery">${w.characters.map((c,i)=>`<button class="frame ${hero===i?'selected':''}" onclick="hero=${i};render()">${c.kind === 'Персонаж' ? portrait(i) : '<small class="frame-kind">'+esc(c.kind)+'</small>'}<span>${esc(c.name)}</span></button>`).join('')}</div><div class="panel"><h2>${esc(w.characters[hero]?.name)}</h2><div class="row">${['Кто я?','Какова моя роль?','Какой у меня характер?','Как я отношусь к другим?','Почему я поступаю так?'].map((q,i)=>btn(q,`heroAnswer(${i})`,'ghost')).join('')}</div><p id="heroreply" aria-live="polite">Выбери вопрос для героя.</p></div>`;break;
 case 'map':out=`<section class="section-head"><h1>Карта персонажей</h1><p>Выбери героя или связь, чтобы прочитать пояснение.</p></section>`+mapContent(w);break;
 case 'time':out=guide('Машина времени','Открой историческое досье произведения.')+`<div class="timechamber"><div class="clock"><div class="clockface">XII<span class="clockhand" id="hand"></span><b>VI</b></div><div class="gear">⚙</div></div><div><div class="eyebrow">Архив эпох</div><h2>Настрой время</h2>${W.map((x,i)=>btn(esc(x.year)+' · '+esc(x.author),`timeInfo(${i})`,'gold')).join(' ')}</div></div><div id="timeinfo" class="dossier"><h2>История ждёт открытия</h2><p>Выбери автора на пульте машины времени.</p></div>`;break;
-case 'dict':out=guide('Архив забытых слов','Открой ящик или найди незнакомое слово.')+`<div class="row"><input id="searchword" aria-label="Поиск по архиву слов" placeholder="Например: очами, чело, кафтан" style="flex:1" onkeydown="if(event.key==='Enter')searchWord()">${btn('Найти','searchWord()')}</div><div class="cabinet" style="margin-top:20px">${cats.map((c,i)=>`<button class="drawer ${cat===i?'open':''}" onclick="openDrawer(${i})"><span class="label">${c}</span><span class="handle"></span></button>`).join('')}</div><div class="row" style="margin-top:15px">${D.map((d,i)=>d[2]===cats[cat]?.toLowerCase()?btn(d[0],`word=${i};render()`,'ghost'):'').join('')}</div><div id="wordresult">${wordCard(word)}</div><div class="panel"><h3>Слово в контексте · демонстрация</h3><input id="context" aria-label="Предложение для разбора" placeholder="Например: Он нахмурил чело."><p>${btn('Объяснить','contextWord()')}</p><div id="contextresult"></div></div>`;break;case 'words':out=guide('Личная записная книжка','Собирай слова и отмечай изученные.')+`<div class="spread"><div><h2>Мои слова</h2><p>Сохранено: ${Object.keys(S.words).length}</p><p>Выучено: ${Object.values(S.words).filter(x=>x==='Выучено').length}</p><input aria-label="Поиск в дневнике" placeholder="Поиск в дневнике" oninput="document.querySelectorAll('.saved').forEach(e=>e.hidden=!e.textContent.toLowerCase().includes(this.value.toLowerCase()))">${btn('Повторить карточки','reviewWords()') }<div id="review"></div></div><div>${Object.keys(S.words).length?Object.entries(S.words).map(([i,status])=>`<div class="saved wordcard"><h3>${D[i][0]}</h3><p>${D[i][1]}</p><p>${D[i][4]}</p><textarea placeholder="Личная заметка" onchange="S.notes[${i}]=this.value;persist()">${esc(S.notes[i]||'')}</textarea><select onchange="S.words[${i}]=this.value;persist();render()">${['Новое','Изучаю','Выучено'].map(x=>`<option ${x===status?'selected':''}>${x}</option>`).join('')}</select> ${btn('Удалить',`delete S.words[${i}];delete S.notes[${i}];persist();render()`,'ghost')}</div>`).join(''):'<h3>Первая страница твоей коллекции</h3><p>Здесь появятся слова из архива.</p>'+btn('Найти слово',"go('dict')")}</div></div>`;break;case 'day':out=guide('Письмо из прошлого','Открой сургучную печать.')+`<div class="letter" id="letter"><h2>Тебе письмо!</h2><p>Из архива Арти</p><button class="seal" onclick="openLetter()">✦</button><p>Нажми на печать</p></div>`;break;case 'games':out=guide('Игровая комната','Четыре настольные игры литературного клуба.')+`<div class="gameclub">${['Литературная четвёрка','Собери сюжет','Верни слово к жизни','Карточки памяти'].map((t,i)=>`<button class="gamebox" onclick="startGame(${[0,2,5,7][i]})"><span class="gameart">${['▦','≋','⚿','▧'][i]}</span><h3>${t}</h3><small>${['Объедини героев','Восстанови события','Соедини слова и значения','Найди все пары'][i]}</small></button>`).join('')}</div><div id="gamearea" class="panel">Выбери игру.</div>`;break;
+case 'dict':out=dictionaryView();break;case 'words':out=savedWordsView();break;case 'day':out=guide('Письмо из прошлого','Открой сургучную печать.')+`<div class="letter" id="letter"><h2>Тебе письмо!</h2><p>Из архива Арти</p><button class="seal" onclick="openLetter()">✦</button><p>Нажми на печать</p></div>`;break;case 'games':out=guide('Игровая комната','Четыре настольные игры литературного клуба.')+`<div class="gameclub">${['Литературная четвёрка','Собери сюжет','Верни слово к жизни','Карточки памяти'].map((t,i)=>`<button class="gamebox" onclick="startGame(${[0,2,5,7][i]})"><span class="gameart">${['▦','≋','⚿','▧'][i]}</span><h3>${t}</h3><small>${['Объедини героев','Восстанови события','Соедини слова и значения','Найди все пары'][i]}</small></button>`).join('')}</div><div id="gamearea" class="panel">Выбери игру.</div>`;break;
 case 'ai':out=artiView();break;
 case 'passport':out=guide('Литературный паспорт','Печати и достижения за реальные действия.')+`<div id="passportbody">${passportOpen?passportContent():`<button class="passportcover" onclick="passportOpen=true;render()"><span>СИЛА ИСКУССТВА AI</span><div class="crest">✦</div><h2>Литературный<br>паспорт</h2><small>Открыть документ →</small></button>`}</div>`;break;
 } $('main').innerHTML=`<div class="screen-content${enter?' screen-enter':''}">${out}</div>`+'<footer class="muted">Сила искусства AI · Интерактивный прототип · 8 класс · Литература для 8 класса</footer>';}
@@ -211,7 +211,172 @@ function filterBooks() {
   $('book-count').textContent = count ? 'Произведений найдено: ' + count : 'По этому запросу ничего не найдено';
 }
 
-function contextWord(){let q=$('context').value.toLowerCase();let i=D.findIndex(d=>q.includes(d[0]));if(i<0)i=Object.keys(forms).find(k=>q.includes(k))?forms[Object.keys(forms).find(k=>q.includes(k))]:-1;$('contextresult').textContent=i<0?'Нет совпадения в демонстрационной базе.':'Возможное значение: '+D[i][1]+'. Пример: '+D[i][5]+' (демо, не полноценный анализ контекста).'}function reviewWords(){let keys=Object.keys(S.words);if(!keys.length){$('review').textContent='Сначала сохрани слово.';return}let i=keys[Math.floor(Math.random()*keys.length)];$('review').innerHTML='<h3>'+D[i][0]+'</h3>'+btn('Показать значение',`document.getElementById('review').innerHTML='<p>'+D[${i}][1]+'</p>'`)}function openLetter(){let now=new Date();let i=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%D.length;$('letter').innerHTML=wordCard(i)}const artiPrompts = ['Объясни произведение','Расскажи о героях','Разобрать сложное слово','Объясни литературный термин','Подготовь меня к уроку'];
+const dictionaryLookup={query:'',word:'',context:'',search:null,explanation:null,busy:null};
+
+function dictionaryKey(word) {
+  return word.normalize('NFC').trim().toLocaleLowerCase('ru').replaceAll('ё','е');
+}
+function findDictionaryWord(word) {
+  const key=dictionaryKey(word);
+  const index=D.findIndex(entry=>dictionaryKey(entry[0])===key);
+  if(index>=0) return index;
+  return Object.hasOwn(forms,key)?forms[key]:-1;
+}
+function loadBookGlossaries() {
+  for(const work of W) {
+    for(const [word,definition] of work.glossary) {
+      if(findDictionaryWord(word)<0) D.push([word,definition,'слова из произведений','','','',null,work.title]);
+    }
+  }
+}
+function entryForSavedWord(key) {
+  if(key.startsWith('arti:')) {
+    const item=S.dictionaryEntries?.[key];
+    return item?[item.word,item.text,'Арти · Gemini','',item.context]:null;
+  }
+  if(key.startsWith('book:')) return D[findDictionaryWord(key.slice(5))]||null;
+  return D[Number(key)] || null;
+}
+function dictionaryDefinition(index) {
+  const entry=D[index];
+  if(!entry[7]) return wordCard(index);
+  return `<article class="wordcard"><h2>${esc(entry[0])}</h2><p>${esc(entry[1])}</p>
+    <p class="muted">Словарь произведения «${esc(entry[7])}»</p>
+    ${btn('Сохранить слово',`saveWord(${index})`,'ghost')} <span id="explanation" role="status"></span></article>`;
+}
+function dictionaryResult(result,where) {
+  if(!result) return '';
+  if(result.kind==='local') return dictionaryDefinition(result.index);
+  if(result.kind==='notice') return `<p>${esc(result.text)}</p>`;
+  return `<article class="dictionary-answer">
+    <h3>${esc(result.word||'Слово в контексте')}</h3>
+    <p class="dictionary-definition">${esc(result.text)}</p>
+    <p class="muted">Арти · Gemini</p>
+    ${result.word?btn('Сохранить слово',`saveDictionaryAnswer('${where}')`,'ghost'):''}
+    <span id="dictionary-saved-${where}" role="status"></span>
+  </article>`;
+}
+function dictionaryView() {
+  return guide('Архив забытых слов','Ищи по словарю произведений или спрашивай Арти.')+`
+    <form class="dictionary-controls" onsubmit="event.preventDefault();searchWord()">
+      <label for="searchword">Слово или выражение</label>
+      <div class="dictionary-search"><input id="searchword" type="search" required maxlength="80" placeholder="Например, очами или аллегория" value="${esc(dictionaryLookup.query)}">
+      <button type="submit" id="dictionary-search-submit">Найти значение</button></div>
+    </form>
+    <div class="cabinet">${cats.map((c,i)=>`<button class="drawer ${cat===i?'open':''}" onclick="openDrawer(${i})"><span class="label">${c}</span><span class="handle"></span></button>`).join('')}</div>
+    <div class="row dictionary-entries">${D.map((d,i)=>d[2]===cats[cat]?.toLowerCase()?btn(esc(d[0]),`openDictionaryEntry(${i})`,'ghost'):'').join('')}</div>
+    <div id="wordresult" aria-live="polite">${dictionaryLookup.search?dictionaryResult(dictionaryLookup.search,'search'):dictionaryDefinition(word)}</div>
+    <section class="panel dictionary-context">
+      <h2>Слово в контексте</h2>
+      <form class="dictionary-controls" onsubmit="event.preventDefault();contextWord()">
+        <label for="context-word">Какое слово объяснить?</label>
+        <input id="context-word" required maxlength="80" value="${esc(dictionaryLookup.word)}" placeholder="Например, ключ">
+        <label for="context">Предложение со словом</label>
+        <textarea id="context" required rows="2" maxlength="650" placeholder="Например, из-под камней бил ключ.">${esc(dictionaryLookup.context)}</textarea>
+        <button type="submit" id="dictionary-context-submit">Объяснить в контексте</button>
+      </form>
+      <div id="contextresult" aria-live="polite">${dictionaryResult(dictionaryLookup.explanation,'explanation')}</div>
+    </section>`;
+}
+function openDictionaryEntry(index) {
+  word=index;
+  dictionaryLookup.search={kind:'local',index};
+  $('wordresult').innerHTML=dictionaryDefinition(index);
+}
+function showDictionaryResult(where,result) {
+  dictionaryLookup[where]=result;
+  const element=$(where==='search'?'wordresult':'contextresult');
+  if(element) element.innerHTML=dictionaryResult(result,where);
+}
+function searchWord() {
+  const query=$('searchword').value.trim();
+  if(!query||dictionaryLookup.busy) return;
+  dictionaryLookup.query=query;
+  dictionaryLookup.word=query;
+  $('context-word').value=query;
+  const index=findDictionaryWord(query);
+  if(index>=0) {
+    openDictionaryEntry(index);
+    return;
+  }
+  const cached=Object.values(S.dictionaryEntries||{}).find(entry=>!entry.context&&dictionaryKey(entry.word)===dictionaryKey(query));
+  if(cached) showDictionaryResult('search',{...cached,kind:'gemini'});
+  else requestDictionaryAnswer('search',query,'');
+}
+function contextWord() {
+  const context=$('context').value.trim();
+  const word=$('context-word').value.trim();
+  dictionaryLookup.context=context;
+  dictionaryLookup.word=word;
+  if(dictionaryLookup.busy) return;
+  if(!context||!word) {
+    showDictionaryResult('explanation',{kind:'notice',text:'Укажи слово и предложение, в котором оно встретилось.'});
+    return;
+  }
+  requestDictionaryAnswer('explanation',word,context);
+}
+async function requestDictionaryAnswer(where,word,context) {
+  dictionaryLookup.busy=where;
+  const button=$(where==='search'?'dictionary-search-submit':'dictionary-context-submit');
+  const label=button.textContent;
+  button.disabled=true;
+  button.textContent='Арти ищет значение…';
+  showDictionaryResult(where,{kind:'notice',text:'Арти готовит объяснение…'});
+  try {
+    const response=await fetch('/api/arti',{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({mode:'dictionary',word,context}),
+      signal:AbortSignal.timeout(28_000)
+    });
+    const result=await response.json();
+    if(!response.ok||!result.text) {
+      const index=findDictionaryWord(word);
+      showDictionaryResult(where,index<0
+        ? {kind:'notice',text:result.error||'Не удалось найти значение. Попробуй ещё раз.'}
+        : {kind:'notice',text:'Словарное значение: '+D[index][1]+' Разбор предложения сейчас недоступен.'});
+      return;
+    }
+    showDictionaryResult(where,{kind:'gemini',word,text:result.text,context});
+  } catch {
+    showDictionaryResult(where,{kind:'notice',text:'Связь с Арти прервалась. Попробуй ещё раз.'});
+  } finally {
+    dictionaryLookup.busy=null;
+    button.disabled=false;
+    button.textContent=label;
+  }
+}
+function saveDictionaryAnswer(where) {
+  const item=dictionaryLookup[where];
+  if(item?.kind!=='gemini'||!item.word) return;
+  const key='arti:'+dictionaryKey(item.word);
+  S.dictionaryEntries??={};
+  S.dictionaryEntries[key]={word:item.word,text:item.text,context:item.context};
+  S.words[key]??='Новое';
+  persist();
+  $('dictionary-saved-'+where).textContent='Слово сохранено в дневнике.';
+}
+function savedWordsView() {
+  const saved=Object.entries(S.words).map(([key,status])=>({key,status,entry:entryForSavedWord(key)})).filter(x=>x.entry);
+  return guide('Мои слова','Сохраняй значения и повторяй карточки.')+
+    `<div class="spread"><div><h2>Словарный дневник</h2><p>Сохранено: ${saved.length}</p>
+    <p>Выучено: ${saved.filter(x=>x.status==='Выучено').length}</p>
+    <div class="row">${btn('Повторить карточку','reviewWords()')}${btn('Карточки памяти',"go('games');startGame(7);memoryMode('saved')",'ghost')}</div><div id="review" aria-live="polite"></div></div>
+    <div>${saved.length?saved.map(({key,status,entry})=>{
+      const keyLiteral=JSON.stringify(key);
+      return `<article class="saved wordcard"><h3>${esc(entry[0])}</h3><p class="dictionary-definition">${esc(entry[1])}</p>
+      ${entry[4]?'<p>'+esc(entry[4])+'</p>':''}
+      <p class="muted">${key.startsWith('arti:')?'Арти · Gemini':'Словарь музея'}</p>
+      <textarea aria-label="Личная заметка" onchange="S.notes[${esc(keyLiteral)}]=this.value;persist()">${esc(S.notes[key]||'')}</textarea>
+      <div class="row"><select aria-label="Статус слова" onchange="S.words[${esc(keyLiteral)}]=this.value;persist();render()">${['Новое','Изучаю','Выучено'].map(x=>`<option ${x===status?'selected':''}>${x}</option>`).join('')}</select>
+      ${btn('Удалить',`delete S.words[${keyLiteral}];delete S.notes[${keyLiteral}];persist();render()`,'ghost')}</div></article>`;
+    }).join(''):'<h3>Первая страница твоей коллекции</h3><p>Здесь появятся слова из архива.</p>'+btn('Найти слово',"go('dict')")}</div></div>`;
+}
+function reviewWords() {
+  const entries=Object.keys(S.words).map(entryForSavedWord).filter(Boolean);
+  const entry=entries[Math.floor(Math.random()*entries.length)];
+  $('review').innerHTML=entry?`<details><summary>${esc(entry[0])} — показать значение</summary><p>${esc(entry[1])}</p></details>`:'<p>Сначала сохрани слово.</p>';
+}
+function openLetter(){let now=new Date();let i=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%D.length;$('letter').innerHTML=wordCard(i)}const artiPrompts = ['Объясни произведение','Расскажи о героях','Разобрать сложное слово','Объясни литературный термин','Подготовь меня к уроку'];
 let artiPending = null;
 let artiReady = null;
 let artiNotice = '';
@@ -525,8 +690,8 @@ function matchWord(index) {
   if (game.done.length === game.pairs.length) win();
   drawMatch(game.won ? 'Все пары найдены!' : 'Верно!');
 }
-function memoryMode(mode){game={i:game.i,mode};game.attempts=0;game.done=[];game.selected=[];game.lock=false;game.won=false;let pairs=mode==='authors'?W.map(w=>[w.title,w.author]):mode==='portraits'?W.map((w,i)=>['Условный знак автора '+(i+1),w.author]):[0,1,2,3,4,12].map(i=>D[i].slice(0,2));game.cards=shuffle(pairs.flatMap((p,i)=>p.map(t=>({i,t}))));drawMemory()}
-function drawMemory(){let g=game;$('gamearea').innerHTML=`<h3>Карточки памяти</h3><p>Открой две карточки и найди пару.</p><div class="row">${btn('Слова',"memoryMode('words')",'ghost')}${btn('Произведения и авторы',"memoryMode('authors')",'ghost')}</div><div class="memorygrid">${g.cards.map((c,i)=>{let done=g.done.includes(c.i),open=done||g.selected.includes(i);return `<button class="mem ${open?'reveal':''} ${done?'matched':''}" ${done?'disabled':''} onclick="flip(${i})" aria-label="${open?esc(c.t):'Закрытая карточка '+(i+1)}">${open?esc(c.t):'✦'}</button>`}).join('')}</div><p>Попытки: ${g.attempts} · Пары: ${g.done.length}/${g.cards.length/2}</p><p>${g.won?'Арти: отличная работа!':''}</p>${btn('Новая игра',`memoryMode('${g.mode}')`)}`}
+function memoryMode(mode){game={i:game.i,mode};game.attempts=0;game.done=[];game.selected=[];game.lock=false;game.won=false;let pairs=mode==='saved'?shuffle(Object.keys(S.words).map(entryForSavedWord).filter(Boolean)).slice(0,6).map(d=>d.slice(0,2)):mode==='authors'?W.map(w=>[w.title,w.author]):mode==='portraits'?W.map((w,i)=>['Условный знак автора '+(i+1),w.author]):[0,1,2,3,4,12].map(i=>D[i].slice(0,2));game.cards=shuffle(pairs.flatMap((p,i)=>p.map(t=>({i,t}))));drawMemory()}
+function drawMemory(){let g=game;$('gamearea').innerHTML=`<h3>Карточки памяти</h3><p>Открой две карточки и найди пару.</p><div class="row">${btn('Слова',"memoryMode('words')",'ghost')}${btn('Мои слова',"memoryMode('saved')",'ghost')}${btn('Произведения и авторы',"memoryMode('authors')",'ghost')}</div>${g.cards.length?'':'<p>Сохрани хотя бы одно слово в «Мои слова», чтобы начать повторение.</p>'}<div class="memorygrid">${g.cards.map((c,i)=>{let done=g.done.includes(c.i),open=done||g.selected.includes(i);return `<button class="mem ${open?'reveal':''} ${done?'matched':''}" ${done?'disabled':''} onclick="flip(${i})" aria-label="${open?esc(c.t):'Закрытая карточка '+(i+1)}">${open?esc(c.t):'✦'}</button>`}).join('')}</div><p>Попытки: ${g.attempts} · Пары: ${g.done.length}/${g.cards.length/2}</p><p>${g.won?'Арти: отличная работа!':''}</p>${btn('Новая игра',`memoryMode('${g.mode}')`)}`}
 function flip(i){let g=game;if(g.lock||g.selected.includes(i)||g.done.includes(g.cards[i].i))return;g.selected.push(i);if(g.selected.length===2){g.attempts++;let [a,b]=g.selected;if(g.cards[a].i===g.cards[b].i){g.done.push(g.cards[a].i);g.selected=[];if(g.done.length===g.cards.length/2)win()}else{g.lock=true;setTimeout(()=>{if(game===g){g.selected=[];g.lock=false;if($('gamearea'))drawMemory()}},800)}}drawMemory()}
 
 
@@ -542,6 +707,7 @@ fetch('works.json').then(response => {
   return response.json();
 }).then(works => {
   W = works;
+  loadBookGlossaries();
   restoreRoute();
 }).catch(() => {
   $('main').innerHTML = '<section class="section-head"><h1>Библиотека не загрузилась</h1><p>Обнови страницу. Если ты открыл файл напрямую, запусти проект через npm start.</p></section>';
