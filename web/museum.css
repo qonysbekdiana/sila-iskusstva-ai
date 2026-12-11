@@ -401,3 +401,21 @@ button.match-card.wrong { border-color: #b5523b; background: #f7e1da; color: #5a
 @media (max-width:1100px){.comic-page{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.comic-page{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:8px}.comic-panel{aspect-ratio:auto;background:#fff9ec}.comic-panel:hover:not(:disabled){background:#fff9ec}.comic-panel img{height:auto;aspect-ratio:4/3}.comic-caption{position:static;display:block;border:0;border-top:2px solid #1d2b26;border-radius:0;box-shadow:none;font-size:11.5px;padding:5px 6px}}
 @media (prefers-reduced-motion:reduce){.comic-panel{transition:none}}
+
+/* Полная история и пропущенный кадр с кадрами комикса */
+.story-line.pics{list-style:none;padding:12px;margin:12px 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;background:#16352d;border-radius:14px;min-height:40px;counter-reset:story}
+.story-line.pics li{margin:0;position:relative;counter-increment:story}
+.story-line.pics li::before{content:counter(story);position:absolute;z-index:1;top:6px;left:6px;min-width:24px;height:24px;border-radius:12px;background:#fff9ec;color:#153e33;font:700 13px/24px system-ui,sans-serif;text-align:center}
+.story-line.pics li.story-gap::before{background:#d9a441}
+.story-pic{display:flex;flex-direction:column;border:3px solid #fff9ec;border-radius:6px;overflow:hidden;background:#fff9ec;color:#1d2b26;height:100%}
+.story-pic img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover}
+.story-pic>span:last-child{padding:5px 7px;font:600 12px/1.25 system-ui,sans-serif;text-align:left}
+.story-hole{border-style:dashed;border-color:#d9a441;background:#20453a;color:#fff9ec}
+.story-hole .story-q{display:grid;place-items:center;aspect-ratio:4/3;font:700 40px/1 system-ui,sans-serif;color:#d9a441}
+.story-pool{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.story-pool .story-card{padding:0;border:0;background:none;min-height:0;display:block}
+.story-pool .story-card:hover:not(:disabled){background:none;transform:translateY(-3px)}
+.story-pool .story-card:hover .story-pic{border-color:#d9a441}
+.story-pool .story-card:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
+@media (max-width:1100px){.story-line.pics,.story-pool{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.story-line.pics,.story-pool{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.story-line.pics{padding:8px}.story-pic>span:last-child{font-size:11.5px}}

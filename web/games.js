@@ -127,8 +127,10 @@ const comicsFor = work => (GB.comics || {})[work] || [];
 function sequencesFor(work) {
   const own = {title: W[work].order_title || 'События произведения', events: W[work].order.map(text => ['•', text])};
   const bank = GB.sequences[work];
-  if (!bank) return own.events.length ? [own] : [];
-  return bank.map(item => item.fromWork ? {title: item.title, events: own.events} : item);
+  const panels = comicsFor(work);
+  const comic = panels.length ? [{title: 'Кадры комикса', pics: true, events: panels.map(p => ['', p.caption, p.img])}] : [];
+  if (!bank) return own.events.length ? [...comic, own] : comic;
+  return [...comic, ...bank.map(item => item.fromWork ? {title: item.title, events: own.events} : item)];
 }
 
 function startOrder(work, sequence = 0, mode = 'full') {
@@ -144,11 +146,11 @@ function startOrder(work, sequence = 0, mode = 'full') {
   const chosen = list[Math.min(sequence, list.length - 1)];
   const hasCauses = (GB.causes[work] || []).length > 1;
   if (mode === 'cause' && !hasCauses) mode = 'full';
-  Object.assign(game, {work, sequence: list.indexOf(chosen), mode, events: chosen.events, order: [], won: false, attempts: 0, message: ''});
+  Object.assign(game, {work, sequence: list.indexOf(chosen), mode, pics: !!chosen.pics, events: chosen.events, order: [], won: false, attempts: 0, message: ''});
   game.pool = shuffle(chosen.events.map((_, i) => i));
   if (mode === 'gap') {
     game.gap = Math.floor(Math.random() * chosen.events.length);
-    const others = W.flatMap((_, w) => w === work ? [] : sequencesFor(w).flatMap(item => item.events));
+    const others = W.flatMap((_, w) => w === work ? [] : sequencesFor(w).filter(item => !!item.pics === !!chosen.pics).flatMap(item => item.events));
     game.options = shuffle([chosen.events[game.gap], ...pickSome(others, 3)]);
   }
   if (mode === 'cause') {
@@ -160,7 +162,8 @@ function startOrder(work, sequence = 0, mode = 'full') {
   drawOrder();
 }
 
-function eventChip([icon, text]) {
+function eventChip([icon, text, img]) {
+  if (img) return `<span class="story-pic"><img src="${esc(img)}" alt="" loading="lazy" width="800" height="600"><span>${esc(text)}</span></span>`;
   return `<span class="event-icon" aria-hidden="true">${esc(icon)}</span> ${esc(text)}`;
 }
 
@@ -174,17 +177,17 @@ function drawOrder() {
     body = comicBody(current);
   } else if (current.mode === 'full') {
     const complete = current.order.length === current.events.length;
-    body = `<p>Выбери события по порядку. Всего кадров: ${current.events.length}.</p>
-      <ol class="story-line">${current.order.map(i => '<li>' + eventChip(current.events[i]) + '</li>').join('')}</ol>
-      <div class="row">${current.pool.filter(i => !current.order.includes(i)).map(i =>
+    body = `<p>Выбери ${current.pics ? 'кадры' : 'события'} по порядку. Всего кадров: ${current.events.length}.</p>
+      <ol class="story-line${current.pics ? ' pics' : ''}">${current.order.map(i => '<li>' + eventChip(current.events[i]) + '</li>').join('')}</ol>
+      <div class="row${current.pics ? ' story-pool' : ''}">${current.pool.filter(i => !current.order.includes(i)).map(i =>
         `<button class="ghost story-card" onclick="orderPick(${i})">${eventChip(current.events[i])}</button>`).join('')}</div>
       <p id="gamefeedback" aria-live="polite">${complete ? current.won ? '✓ Верный порядок!' : 'Порядок пока не совпал. Попробуй снова.' : ''}</p>
       <div class="row">${current.order.length && !current.won ? btn('Убрать последний', 'orderUndo()', 'ghost') : ''}${btn('Начать заново', `startOrder(${current.work},${current.sequence},'full')`, 'ghost')}</div>`;
   } else if (current.mode === 'gap') {
     body = `<p>Какой кадр пропущен?</p>
-      <ol class="story-line">${current.events.map((event, i) => i === current.gap ?
-        `<li class="story-gap">${current.won ? eventChip(event) : '❓ ……'}</li>` : '<li>' + eventChip(event) + '</li>').join('')}</ol>
-      ${current.won ? '' : `<div class="row">${current.options.map((option, i) =>
+      <ol class="story-line${current.pics ? ' pics' : ''}">${current.events.map((event, i) => i === current.gap ?
+        `<li class="story-gap">${current.won ? eventChip(event) : current.pics ? '<span class="story-pic story-hole"><span class="story-q">?</span><span>Пропущенный кадр</span></span>' : '❓ ……'}</li>` : '<li>' + eventChip(event) + '</li>').join('')}</ol>
+      ${current.won ? '' : `<div class="row${current.pics ? ' story-pool' : ''}">${current.options.map((option, i) =>
         `<button class="ghost story-card" onclick="gapPick(${i})">${eventChip(option)}</button>`).join('')}</div>`}
       <p id="gamefeedback" aria-live="polite">${esc(current.message)}</p>
       ${btn('Другой кадр', `startOrder(${current.work},${current.sequence},'gap')`, 'ghost')}`;
