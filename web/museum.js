@@ -87,16 +87,17 @@ function bookContent() {
 
 function mapContent(work) {
   const heading = work.map_title || 'Персонажи';
+  const onMap = i => work.characters[i]?.map !== false;
   return `<div class="map-work">${selectWork()}</div>
     <div class="map-layout">
       <section class="map-board" aria-labelledby="map-nodes">
         <h2 id="map-nodes">${esc(heading)}</h2>
-        <div class="map-nodes">${work.characters.map((character, i) =>
+        <div class="map-nodes">${work.characters.map((character, i) => !onMap(i) ? '' :
           `<button type="button" class="map-node ghost" data-node="${i}" aria-pressed="false" onclick="showMapItem('node', ${i})">
             <strong>${esc(character.name)}</strong><small>${esc(character.kind)}</small>
           </button>`).join('')}</div>
         <h2>Связи</h2>
-        <ul class="map-links">${work.relations.map((link, i) =>
+        <ul class="map-links">${work.relations.map((link, i) => !onMap(link.first) || !onMap(link.second) ? '' :
           `<li><button type="button" class="map-link ghost" data-link="${i}" aria-pressed="false" onclick="showMapItem('link', ${i})">
             <span>${esc(work.characters[link.first].name)} <span class="map-arrow">${link.directed ? '→' : '↔'}</span> ${esc(work.characters[link.second].name)}</span>
             <small>${esc(link.label)}</small>
@@ -189,7 +190,7 @@ function render(enter=false){nav();let w=W[wi],out='';switch(page){case 'home':
   case 'heroes':if(w.characters[hero]?.gallery===false)hero=Math.max(0,w.characters.findIndex(c=>c.gallery!==false));out=guide(w.map_title === 'Карта образов' ? 'Галерея образов' : 'Галерея оживших героев','Учебные характеристики')+selectWork()+`<div class="gallery">${w.characters.map((c,i)=>c.gallery===false?'':`<button class="frame ${hero===i?'selected':''}" onclick="hero=${i};render()">${c.kind === 'Персонаж' ? portrait(i) : '<small class="frame-kind">'+esc(c.kind)+'</small>'}<span>${esc(c.name)}</span></button>`).join('')}</div><div class="panel"><h2>${esc(w.characters[hero]?.name)}</h2><div class="row">${['Кто я?','Какова моя роль?','Какой у меня характер?','Как я отношусь к другим?','Почему я поступаю так?'].map((q,i)=>btn(q,`heroAnswer(${i})`,'ghost')).join('')}</div><p id="heroreply" aria-live="polite">Выбери вопрос для героя.</p></div>`;break;
 case 'map':out=`<section class="section-head"><h1>Карта персонажей</h1><p>Выбери героя или связь, чтобы прочитать пояснение.</p></section>`+mapContent(w);break;
 case 'time':out=guide('Машина времени','Открой историческое досье произведения.')+`<div class="timechamber"><div class="clock"><div class="clockface">XII<span class="clockhand" id="hand"></span><b>VI</b></div><div class="gear">⚙</div></div><div><div class="eyebrow">Архив эпох</div><h2>Настрой время</h2>${W.map((x,i)=>btn(esc(x.year)+' · '+esc(x.author),`timeInfo(${i})`,'gold')).join(' ')}</div></div><div id="timeinfo" class="dossier"><h2>История ждёт открытия</h2><p>Выбери автора на пульте машины времени.</p></div>`;break;
-case 'dict':out=dictionaryView();break;case 'words':out=savedWordsView();break;case 'day':out=guide('Письмо из прошлого','Открой сургучную печать.')+`<div class="letter" id="letter"><h2>Тебе письмо!</h2><p>Из архива Арти</p><button class="seal" onclick="openLetter()">✦</button><p>Нажми на печать</p></div>`;break;case 'games':out=guide('Игровая комната','Четыре настольные игры литературного клуба.')+`<div class="gameclub">${['Литературная четвёрка','Собери сюжет','Верни слово к жизни','Карточки памяти'].map((t,i)=>`<button class="gamebox" onclick="startGame(${[0,2,5,7][i]})"><span class="gameart">${['▦','≋','⚿','▧'][i]}</span><h3>${t}</h3><small>${['Объедини героев','Восстанови события','Соедини слова и значения','Найди все пары'][i]}</small></button>`).join('')}</div><div id="gamearea" class="panel">Выбери игру.</div>`;break;
+case 'dict':out=dictionaryView();break;case 'words':out=savedWordsView();break;case 'day':out=letterView();break;case 'games':out=guide('Игровая комната','Четыре настольные игры литературного клуба.')+`<div class="gameclub">${['Литературная четвёрка','Собери сюжет','Верни слово к жизни','Карточки памяти'].map((t,i)=>`<button class="gamebox" onclick="startGame(${[0,2,5,7][i]})"><span class="gameart">${['▦','≋','⚿','▧'][i]}</span><h3>${t}</h3><small>${['Объедини героев','Восстанови события','Соедини слова и значения','Найди все пары'][i]}</small></button>`).join('')}</div><div id="gamearea" class="panel">Выбери игру.</div>`;break;
 case 'ai':out=artiView();break;
 case 'passport':out=guide('Литературный паспорт','Печати и достижения за реальные действия.')+`<div id="passportbody">${passportOpen?passportContent():`<button class="passportcover" onclick="passportOpen=true;render()"><span>СИЛА ИСКУССТВА AI</span><div class="crest">✦</div><h2>Литературный<br>паспорт</h2><small>Открыть документ →</small></button>`}</div>`;break;
 } $('main').innerHTML=`<div class="screen-content${enter?' screen-enter':''}">${out}</div>`+'<footer class="muted">Сила искусства AI · Интерактивный прототип · 8 класс · Литература для 8 класса</footer>';}
@@ -357,26 +358,55 @@ function saveDictionaryAnswer(where) {
 }
 function savedWordsView() {
   const saved=Object.entries(S.words).map(([key,status])=>({key,status,entry:entryForSavedWord(key)})).filter(x=>x.entry);
-  return guide('Мои слова','Сохраняй значения и повторяй карточки.')+
-    `<div class="spread"><div><h2>Словарный дневник</h2><p>Сохранено: ${saved.length}</p>
-    <p>Выучено: ${saved.filter(x=>x.status==='Выучено').length}</p>
-    <div class="row">${btn('Повторить карточку','reviewWords()')}${btn('Карточки памяти',"go('games');startGame(7);memoryMode('saved')",'ghost')}</div><div id="review" aria-live="polite"></div></div>
-    <div>${saved.length?saved.map(({key,status,entry})=>{
-      const keyLiteral=JSON.stringify(key);
-      return `<article class="saved wordcard"><h3>${esc(entry[0])}</h3><p class="dictionary-definition">${esc(entry[1])}</p>
-      ${entry[4]?'<p>'+esc(entry[4])+'</p>':''}
+  const learned=saved.filter(x=>x.status==='Выучено').length;
+  const goal=Math.max(10,Math.ceil(saved.length/10)*10);
+  const items=saved.map(({key,status,entry})=>{
+    const keyLiteral=JSON.stringify(key);
+    return `<li><details class="diary-word"><summary><span class="diary-dot" aria-hidden="true"></span><b>${esc(entry[0])}</b> — ${esc(entry[1])}${status==='Выучено'?' <span class="diary-check" aria-label="выучено">✓</span>':''}</summary>
+      <div class="diary-more">${entry[4]?'<p>'+esc(entry[4])+'</p>':''}
       <p class="muted">${key.startsWith('arti:')?'Арти · Gemini':'Словарь музея'}</p>
-      <textarea aria-label="Личная заметка" onchange="S.notes[${esc(keyLiteral)}]=this.value;persist()">${esc(S.notes[key]||'')}</textarea>
+      <textarea aria-label="Личная заметка к слову ${esc(entry[0])}" placeholder="Моя заметка…" onchange="S.notes[${esc(keyLiteral)}]=this.value;persist()">${esc(S.notes[key]||'')}</textarea>
       <div class="row"><select aria-label="Статус слова" onchange="S.words[${esc(keyLiteral)}]=this.value;persist();render()">${['Новое','Изучаю','Выучено'].map(x=>`<option ${x===status?'selected':''}>${x}</option>`).join('')}</select>
-      ${btn('Удалить',`delete S.words[${keyLiteral}];delete S.notes[${keyLiteral}];persist();render()`,'ghost')}</div></article>`;
-    }).join(''):'<h3>Первая страница твоей коллекции</h3><p>Здесь появятся слова из архива.</p>'+btn('Найти слово',"go('dict')")}</div></div>`;
+      ${btn('Удалить',`delete S.words[${keyLiteral}];delete S.notes[${keyLiteral}];persist();render()`,'ghost')}</div></div></details></li>`;
+  }).join('');
+  return guide('Мои слова','Личный дневник литературных открытий.')+
+    `<div class="diary-book"><section class="diary-page diary-left">
+      <svg class="diary-pencil" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M10 46 42 14l8 8-32 32H10z"/><path d="M36 20l8 8M10 46l8 8M42 14l4-4 8 8-4 4"/></g></svg>
+      <h2>Словарный дневник</h2>
+      <p>Сохранено: <b>${saved.length}</b> · Выучено: <b>${learned}</b></p>
+      <div class="diary-progress" role="progressbar" aria-label="Сохранено слов" aria-valuemin="0" aria-valuemax="${goal}" aria-valuenow="${saved.length}"><span style="width:${Math.min(100,saved.length/goal*100)}%"></span></div>
+      <p class="muted">${saved.length?'Каждое новое слово — маленькое открытие.':'Сохрани первое слово в Архиве забытых слов.'}</p>
+      <div class="row">${saved.length?btn('Повторить слова','reviewWords()')+btn('Карточки памяти',"go('games');startGame(7);memoryMode('saved')",'ghost'):btn('Найти слово',"go('dict')")}</div>
+      <div id="review" aria-live="polite"></div>
+    </section><section class="diary-page diary-right">
+      <h2>Моя коллекция</h2>
+      ${saved.length?`<ul class="diary-list">${items}</ul>`:'<p class="muted">Здесь появятся слова, которые ты сохранишь.</p>'}
+    </section></div>`;
 }
 function reviewWords() {
   const entries=Object.keys(S.words).map(entryForSavedWord).filter(Boolean);
   const entry=entries[Math.floor(Math.random()*entries.length)];
   $('review').innerHTML=entry?`<details><summary>${esc(entry[0])} — показать значение</summary><p>${esc(entry[1])}</p></details>`:'<p>Сначала сохрани слово.</p>';
 }
-function openLetter(){let now=new Date();let i=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000)%D.length;$('letter').innerHTML=wordCard(i)}const artiPrompts = ['Объясни произведение','Расскажи о героях','Разобрать сложное слово','Объясни литературный термин','Подготовь меня к уроку'];
+const dayNumber=(d=new Date())=>Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+function letterView(){
+  S.letters??={};
+  const today=dayNumber(),opened=S.letters[today]!==undefined;
+  const days=Object.keys(S.letters).map(Number).sort((a,b)=>b-a);
+  const label=n=>n===today?'Сегодня':n===today-1?'Вчера':new Date(n*86400000).toLocaleDateString('ru-RU',{day:'numeric',month:'short',timeZone:'UTC'});
+  const stamps=[...new Set(Object.values(S.letters))];
+  const slots=Math.max(6,Math.ceil(stamps.length/6)*6);
+  const now=new Date(),mid=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1),left=Math.ceil((mid-now)/3600000);
+  return guide('Письмо из прошлого','Литературная почта Арти.')+`<div class="letter-desk"><div class="letter" id="letter">${opened?wordCard(S.letters[today]):`<div class="eyebrow">Из архива Арти</div><h2>Тебе письмо!</h2><button class="seal" onclick="openLetter()" aria-label="Открыть письмо">✦</button><p>Нажми на печать</p>`}</div>
+    <div class="desk-props" aria-hidden="true"><span>✒️</span><span>📚</span><span>⏳</span></div></div>
+    <div class="letter-cards">
+      <section class="letter-card"><h3>Архив писем</h3><div class="row">${days.length?days.map(n=>`<button class="ghost small" onclick="showLetter(${n})">✉ ${label(n)}</button>`).join(''):'<p class="muted">Пока пусто: открой первое письмо.</p>'}</div></section>
+      <section class="letter-card"><h3>Следующее письмо</h3><p>⌛ ${opened?'Завтра · примерно через '+left+' ч':'Сегодня — сначала открой печать'}</p></section>
+      <section class="letter-card"><h3>Литературные марки</h3><div class="stamps-row">${Array.from({length:slots},(_,i)=>stamps[i]!==undefined?`<span class="lit-stamp" title="${esc(D[stamps[i]][0])}">${D[stamps[i]][6]||'📖'}</span>`:'<span class="lit-stamp empty" aria-hidden="true"></span>').join('')}</div><p class="muted">Коллекция открытий: ${stamps.length}</p></section>
+    </div>`;
+}
+function openLetter(){S.letters??={};S.letters[dayNumber()]??=dayNumber()%D.length;persist();render()}
+function showLetter(n){$('letter').innerHTML=wordCard(S.letters[n]);$('letter').scrollIntoView({block:'nearest'})}const artiPrompts = ['Объясни произведение','Расскажи о героях','Разобрать сложное слово','Объясни литературный термин','Подготовь меня к уроку'];
 let artiPending = null;
 let artiReady = null;
 let artiNotice = '';

@@ -24,7 +24,8 @@ function groupBoards() {
       label: 'Герои произведения',
       items: W[work].group.map(i => {
         const character = W[work].characters[i];
-        const qualifier = character.name === 'Моцарт' ? (work === 0 ? ' · трагедия' : ' · рассказ') :
+        if (character.name === 'Моцарт' && work !== 0) return 'Таинственный музыкант';
+        const qualifier = character.name === 'Моцарт' ? ' · трагедия' :
           character.kind === 'Место действия' ? ' · образ' : '';
         return character.name + qualifier;
       }),

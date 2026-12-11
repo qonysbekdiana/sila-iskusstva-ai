@@ -419,3 +419,42 @@ button.match-card.wrong { border-color: #b5523b; background: #f7e1da; color: #5a
 .story-pool .story-card:focus-visible{outline:3px solid #d9a441;outline-offset:2px}
 @media (max-width:1100px){.story-line.pics,.story-pool{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:640px){.story-line.pics,.story-pool{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.story-line.pics{padding:8px}.story-pic>span:last-child{font-size:11.5px}}
+
+/* Мои слова: раскрытая книга */
+.diary-book{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;border:8px solid #3b2a20;border-radius:14px;background:#f6ecd6;box-shadow:0 10px 24px rgba(0,0,0,.18);overflow:hidden;color:#2d2a22}
+.diary-page{padding:34px 36px;min-height:320px;background:linear-gradient(90deg,#f7efdc,#efe3c8)}
+.diary-left{background:linear-gradient(90deg,#f7efdc 0%,#efe2c6 92%,#d9c8a4 100%);border-right:1px solid #cdb98f}
+.diary-right{background:linear-gradient(90deg,#d9c8a4 0%,#efe3c8 8%,#f7efdc 100%)}
+.diary-pencil{display:block;width:64px;height:64px;margin:0 auto 18px;color:#3b2a20}
+.diary-page h2{color:#2d2a22;margin:0 0 12px}
+.diary-progress{height:10px;border-radius:5px;background:#e2d6bd;overflow:hidden;margin:12px 0}
+.diary-progress span{display:block;height:100%;background:#2f6b55;border-radius:5px}
+.diary-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.diary-word{background:#fffaf0;border:1px solid #d6c39b;border-radius:10px;padding:0}
+.diary-word summary{cursor:pointer;padding:12px 16px;list-style:none;display:block;line-height:1.45}
+.diary-word summary::-webkit-details-marker{display:none}
+.diary-dot{display:inline-block;width:9px;height:9px;margin:0 10px 2px 2px;vertical-align:middle;border-radius:50%;background:#2d2a22;box-shadow:0 0 0 3px #e2d6bd}
+.diary-check{color:#2f6b55;font-weight:700}
+.diary-more{padding:0 16px 14px}
+.diary-more textarea{width:100%;min-height:60px;margin:6px 0;box-sizing:border-box}
+.dark .diary-book .muted,.dark .letter-desk .muted{color:#6b5d44}
+.dark .diary-book button.ghost,.dark .letter-desk button.ghost{color:#2d2a22;border-color:#b89a62;background:#fff9ec}
+.dark .diary-word,.dark .diary-more textarea,.dark .diary-more select{color:#2d2a22;background:#fffaf0}
+@media (max-width:760px){.diary-book{grid-template-columns:1fr}.diary-left{border-right:0;border-bottom:1px solid #cdb98f;background:#f4ead3}.diary-right{background:#f7efdc}.diary-page{padding:24px 20px;min-height:0}}
+
+/* Письмо дня: стол и карточки */
+.letter-desk{margin:18px 0;padding:44px 20px 18px;border-radius:14px;background:repeating-linear-gradient(180deg,#8a5a3b 0 46px,#7c4f33 46px 48px,#93623f 48px 94px,#7c4f33 94px 96px);box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.letter-desk .letter{max-width:560px;margin:0 auto;padding:30px 32px;background:linear-gradient(160deg,#f8e7b0,#ecd28d);border:0;border-radius:6px;color:#3a2c18;box-shadow:0 14px 26px rgba(0,0,0,.35)}
+.letter-desk .letter .eyebrow{letter-spacing:.2em;color:#6d5a3a}
+.letter-desk .seal{background:#b8432f;color:#ffe9c2;border:4px solid #d9775e;font-size:24px;box-shadow:0 3px 0 #7d2a1d}
+.letter-desk .seal:hover:not(:disabled){background:#a63a27}
+.letter-desk .wordcard{background:none;border:0;box-shadow:none;padding:0;color:#3a2c18;text-align:left}
+.desk-props{display:flex;justify-content:center;gap:22px;margin-top:14px;font-size:20px;opacity:.85}
+.letter-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:16px 0}
+.letter-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+.letter-card h3{margin:0 0 12px}
+.stamps-row{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.lit-stamp{aspect-ratio:1;display:grid;place-items:center;font-size:20px;background:#fff9ec;border:2px dashed #b89a62;border-radius:4px}
+.lit-stamp.empty{background:repeating-linear-gradient(45deg,transparent 0 4px,rgba(120,100,70,.35) 4px 5px);border-style:solid;border-color:#a99877}
+@media (max-width:900px){.letter-cards{grid-template-columns:1fr}}
+@media (max-width:640px){.letter-desk{padding:26px 10px 12px}.letter-desk .letter{padding:22px 18px}}
