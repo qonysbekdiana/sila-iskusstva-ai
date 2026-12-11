@@ -302,3 +302,29 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 44px;
 button.small { min-height: 34px; padding: 4px 10px; font-size: .88rem; margin-left: 8px; }
 .memorygrid.wide { grid-template-columns: repeat(6,minmax(0,1fr)); }
 @media (max-width: 760px) { .memorygrid.wide { grid-template-columns: repeat(3,minmax(0,1fr)); } }
+/* Мастерская забытых слов */
+.match-sub { margin: 4px 0 8px; }
+.match-progress { height: 8px; margin: 0 0 20px; border-radius: 99px; overflow: hidden; background: color-mix(in srgb, var(--gold) 22%, var(--card)); }
+.match-progress span { display: block; height: 100%; border-radius: inherit; background: var(--gold); transition: width 320ms var(--ease); }
+.match-board { position: relative; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); column-gap: clamp(44px, 9vw, 128px); margin-bottom: 8px; }
+.match-col { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.match-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+.match-lines path { fill: none; stroke-width: 3; stroke-linecap: round; }
+.match-lines path.done { stroke: #6f9a5c; }
+.match-lines path.preview { stroke: var(--gold); stroke-dasharray: 7 6; }
+.match-lines .arrow-head { fill: var(--gold); }
+.match-lines .dot-head { fill: #6f9a5c; }
+button.match-card { width: 100%; min-height: 60px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font-weight: 650; text-align: center; overflow-wrap: anywhere; box-shadow: 0 2px 0 color-mix(in srgb, var(--line) 80%, transparent); transition: transform 150ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease), box-shadow 160ms var(--ease); }
+button.match-card.meaning { justify-content: flex-start; text-align: left; font-weight: 500; }
+.match-icon { flex: 0 0 auto; font-size: 1.3rem; }
+button.match-card.active { background: var(--green); color: var(--light); border-color: var(--gold); box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 35%, transparent); }
+button.match-card.done, button.match-card.done:disabled { opacity: 1; cursor: default; background: #e4eed8; color: #24452f; border-color: #8fb07a; box-shadow: none; }
+.dark button.match-card.done { background: #2f4f3a; color: #e6f0d8; border-color: #6f9a5c; }
+button.match-card.wrong { border-color: #b5523b; background: #f7e1da; color: #5a2418; animation: match-shake 320ms var(--ease); }
+@keyframes match-shake { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+@media (hover: hover) and (pointer: fine) {
+  button.match-card:hover:not(:disabled):not(.active) { border-color: var(--gold); transform: translateY(-1px); box-shadow: 0 4px 10px color-mix(in srgb, var(--gold) 25%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { button.match-card, .match-progress span { transition: none; } button.match-card.wrong { animation: none; } }
+.match-hint { margin: 12px 0; font-weight: 600; }
+@media (max-width: 600px) { .match-board { column-gap: 28px; } button.match-card { min-height: 54px; padding: 8px 10px; font-size: .95rem; } }

@@ -234,8 +234,9 @@ function effectPick(index) {
 /* ---------- Верни слово к жизни ---------- */
 
 function startMatch(workIndex) {
-  const source = workIndex < 0 ? [0, 1, 2, 3, 4, 12].map(i => D[i].slice(0, 2)) : W[workIndex].glossary;
-  Object.assign(game, {work: workIndex, pairs: pickSome(source, 8), choice: null, attempts: 0, done: [], won: false, saved: []});
+  const source = workIndex < 0 ? [0, 1, 2, 3, 4, 12].map(i => [D[i][0], D[i][1], D[i][6]]) :
+    W[workIndex].glossary.map(([word, meaning]) => [word, meaning, '']);
+  Object.assign(game, {work: workIndex, pairs: pickSome(source, 6), choice: null, attempts: 0, done: [], won: false, saved: [], wrong: null, preview: null});
   game.left = shuffle(game.pairs.map((_, i) => i));
   game.right = shuffle(game.pairs.map((_, i) => i));
   drawMatch();
@@ -243,41 +244,93 @@ function startMatch(workIndex) {
 
 function drawMatch(message = '') {
   const current = game;
+  const total = current.pairs.length;
   const source = current.work < 0 ? 6 : W[current.work].glossary.length;
-  $('gamearea').innerHTML = `<h3>Верни слово к жизни</h3>
-    <label>Словарь <select onchange="startMatch(Number(this.value))">
+  const chosen = current.choice === null ? null : current.pairs[current.choice][0];
+  const hint = message || (current.won ? 'Все слова вернулись к жизни!' : chosen ?
+    `Теперь выбери значение слова «${chosen}».` : 'Выбери слово слева, затем его значение справа.');
+  $('gamearea').innerHTML = `<h3>Мастерская забытых слов</h3>
+    <div class="row game-controls"><label>Словарь <select onchange="startMatch(Number(this.value))">
       <option value="-1" ${current.work === -1 ? 'selected' : ''}>Устаревшие слова</option>
       ${W.map((work, i) => `<option value="${i}" ${current.work === i ? 'selected' : ''}>${esc(work.title)}</option>`).join('')}
-    </select></label>
-    <p>Выбери слово, затем его значение.${source > current.pairs.length ? ' В каждом раунде — новые слова.' : ''}</p>
-    <div class="grid"><div>${current.left.filter(i => !current.done.includes(i)).map(i => `<p>${btn(esc(current.pairs[i][0]), `chooseWord(${i})`,
-      current.choice === i ? 'gold' : 'ghost')}</p>`).join('')}</div>
-    <div>${current.right.filter(i => !current.done.includes(i)).map(i => `<p>${btn(esc(current.pairs[i][1]), `matchWord(${i})`, 'ghost')}</p>`).join('')}</div></div>
+    </select></label></div>
+    <p class="match-sub">Соедини слово и его значение · <b>${current.done.length}/${total}</b>${source > total ? ' · в каждом раунде новые слова' : ''}</p>
+    <div class="match-progress" aria-hidden="true"><span style="width:${Math.round(current.done.length / total * 100)}%"></span></div>
+    <div class="match-board" id="matchboard">
+      <svg class="match-lines" id="matchlines" aria-hidden="true"></svg>
+      <div class="match-col" aria-label="Слова">${current.left.map(i => {
+        const done = current.done.includes(i);
+        return `<button type="button" class="match-card word ${done ? 'done' : ''} ${current.choice === i ? 'active' : ''}" data-word="${i}"
+          ${done ? 'disabled' : ''} aria-pressed="${current.choice === i}" onclick="chooseWord(${i})">${esc(current.pairs[i][0])}</button>`;
+      }).join('')}</div>
+      <div class="match-col" aria-label="Значения">${current.right.map(i => {
+        const done = current.done.includes(i);
+        const icon = current.pairs[i][2];
+        return `<button type="button" class="match-card meaning ${done ? 'done' : ''} ${current.wrong === i ? 'wrong' : ''}" data-meaning="${i}"
+          ${done ? 'disabled' : ''} onclick="matchWord(${i})" onmouseenter="previewLink(${i})" onfocus="previewLink(${i})"
+          onmouseleave="previewLink(null)" onblur="previewLink(null)">${icon ? `<span class="match-icon" aria-hidden="true">${icon}</span>` : ''}<span>${esc(current.pairs[i][1])}</span></button>`;
+      }).join('')}</div>
+    </div>
+    <p class="match-hint" aria-live="polite">${esc(hint)}</p>
     ${current.done.length ? `<ul class="word-found">${current.done.map(i => `<li><b>${esc(current.pairs[i][0])}</b> — ${esc(current.pairs[i][1])}
       ${current.saved.includes(i) ? '<span class="muted">✓ в «Моих словах»</span>' : btn('＋ В «Мои слова»', `saveGameWord(${i})`, 'ghost small')}</li>`).join('')}</ul>` : ''}
-    <p>Найдено: ${current.done.length}/${current.pairs.length}</p>
-    <p aria-live="polite">${esc(message)}</p>
     ${current.won ? btn('Новый раунд', `startMatch(${current.work})`) : ''}`;
+  drawLines();
+}
+
+function linkPath(board, from, to) {
+  const b = board.getBoundingClientRect(), f = from.getBoundingClientRect(), t = to.getBoundingClientRect();
+  const x1 = f.right - b.left, y1 = f.top + f.height / 2 - b.top;
+  const x2 = t.left - b.left - 4, y2 = t.top + t.height / 2 - b.top;
+  const bend = Math.max(24, (x2 - x1) / 2);
+  return `M${x1} ${y1} C${x1 + bend} ${y1} ${x2 - bend} ${y2} ${x2} ${y2}`;
+}
+
+function drawLines() {
+  const board = $('matchboard'), svg = $('matchlines');
+  if (!board || !svg || game?.i !== 5) return;
+  const word = i => board.querySelector(`[data-word="${i}"]`), meaning = i => board.querySelector(`[data-meaning="${i}"]`);
+  let paths = game.done.map(i => `<path class="done" d="${linkPath(board, word(i), meaning(i))}" marker-end="url(#match-dot)"/>`).join('');
+  if (game.choice !== null && game.preview !== null && !game.done.includes(game.preview)) {
+    paths += `<path class="preview" d="${linkPath(board, word(game.choice), meaning(game.preview))}" marker-end="url(#match-arrow)"/>`;
+  }
+  svg.innerHTML = `<defs>
+    <marker id="match-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="arrow-head"/></marker>
+    <marker id="match-dot" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6"><circle cx="5" cy="5" r="4" class="dot-head"/></marker>
+  </defs>${paths}`;
+}
+
+function previewLink(index) {
+  if (!game || game.i !== 5) return;
+  game.preview = index;
+  drawLines();
 }
 
 function chooseWord(index) {
   if (game.done.includes(index)) return;
-  game.choice = index;
+  game.choice = game.choice === index ? null : index;
   drawMatch();
+  document.querySelector(`[data-word="${index}"]`)?.focus({preventScroll: true});
 }
 
 function matchWord(index) {
-  if (game.choice === null || game.done.includes(index)) return;
+  if (game.done.includes(index)) return;
+  if (game.choice === null) { drawMatch('Сначала выбери слово слева.'); return; }
   game.attempts++;
   if (game.choice !== index) {
-    drawMatch('Попробуй другое значение.');
+    game.wrong = index;
+    drawMatch('Не то значение. Попробуй другое.');
+    setTimeout(() => { if (game.wrong === index) { game.wrong = null; document.querySelector(`[data-meaning="${index}"]`)?.classList.remove('wrong'); } }, 650);
     return;
   }
   game.done.push(index);
   game.choice = null;
+  game.preview = null;
   if (game.done.length === game.pairs.length) win();
-  drawMatch(game.won ? 'Все пары найдены!' : 'Верно!');
+  drawMatch(game.won ? 'Все слова вернулись к жизни!' : 'Верно!');
 }
+
+addEventListener('resize', () => drawLines());
 
 function saveGameWord(index) {
   const i = findDictionaryWord(game.pairs[index][0]);
