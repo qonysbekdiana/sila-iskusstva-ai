@@ -186,7 +186,7 @@ function render(enter=false){nav();let w=W[wi],out='';switch(page){case 'home':
         </div>
       </div>`;
     break;
-  case 'heroes':out=guide(w.map_title === 'Карта образов' ? 'Галерея образов' : 'Галерея оживших героев','Учебные характеристики')+selectWork()+`<div class="gallery">${w.characters.map((c,i)=>`<button class="frame ${hero===i?'selected':''}" onclick="hero=${i};render()">${c.kind === 'Персонаж' ? portrait(i) : '<small class="frame-kind">'+esc(c.kind)+'</small>'}<span>${esc(c.name)}</span></button>`).join('')}</div><div class="panel"><h2>${esc(w.characters[hero]?.name)}</h2><div class="row">${['Кто я?','Какова моя роль?','Какой у меня характер?','Как я отношусь к другим?','Почему я поступаю так?'].map((q,i)=>btn(q,`heroAnswer(${i})`,'ghost')).join('')}</div><p id="heroreply" aria-live="polite">Выбери вопрос для героя.</p></div>`;break;
+  case 'heroes':if(w.characters[hero]?.gallery===false)hero=Math.max(0,w.characters.findIndex(c=>c.gallery!==false));out=guide(w.map_title === 'Карта образов' ? 'Галерея образов' : 'Галерея оживших героев','Учебные характеристики')+selectWork()+`<div class="gallery">${w.characters.map((c,i)=>c.gallery===false?'':`<button class="frame ${hero===i?'selected':''}" onclick="hero=${i};render()">${c.kind === 'Персонаж' ? portrait(i) : '<small class="frame-kind">'+esc(c.kind)+'</small>'}<span>${esc(c.name)}</span></button>`).join('')}</div><div class="panel"><h2>${esc(w.characters[hero]?.name)}</h2><div class="row">${['Кто я?','Какова моя роль?','Какой у меня характер?','Как я отношусь к другим?','Почему я поступаю так?'].map((q,i)=>btn(q,`heroAnswer(${i})`,'ghost')).join('')}</div><p id="heroreply" aria-live="polite">Выбери вопрос для героя.</p></div>`;break;
 case 'map':out=`<section class="section-head"><h1>Карта персонажей</h1><p>Выбери героя или связь, чтобы прочитать пояснение.</p></section>`+mapContent(w);break;
 case 'time':out=guide('Машина времени','Открой историческое досье произведения.')+`<div class="timechamber"><div class="clock"><div class="clockface">XII<span class="clockhand" id="hand"></span><b>VI</b></div><div class="gear">⚙</div></div><div><div class="eyebrow">Архив эпох</div><h2>Настрой время</h2>${W.map((x,i)=>btn(esc(x.year)+' · '+esc(x.author),`timeInfo(${i})`,'gold')).join(' ')}</div></div><div id="timeinfo" class="dossier"><h2>История ждёт открытия</h2><p>Выбери автора на пульте машины времени.</p></div>`;break;
 case 'dict':out=dictionaryView();break;case 'words':out=savedWordsView();break;case 'day':out=guide('Письмо из прошлого','Открой сургучную печать.')+`<div class="letter" id="letter"><h2>Тебе письмо!</h2><p>Из архива Арти</p><button class="seal" onclick="openLetter()">✦</button><p>Нажми на печать</p></div>`;break;case 'games':out=guide('Игровая комната','Четыре настольные игры литературного клуба.')+`<div class="gameclub">${['Литературная четвёрка','Собери сюжет','Верни слово к жизни','Карточки памяти'].map((t,i)=>`<button class="gamebox" onclick="startGame(${[0,2,5,7][i]})"><span class="gameart">${['▦','≋','⚿','▧'][i]}</span><h3>${t}</h3><small>${['Объедини героев','Восстанови события','Соедини слова и значения','Найди все пары'][i]}</small></button>`).join('')}</div><div id="gamearea" class="panel">Выбери игру.</div>`;break;
@@ -503,108 +503,7 @@ async function askArti(index) {
   }
 }
 
-function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}function drawGroup() {
-  const current = game;
-  const solved = current.done.map(group => {
-    const work = W[group];
-    const names = work.group.map(index => esc(work.characters[index].name));
-    return `<li class="solved-group"><h4>${esc(work.title)}</h4><p>${names.join(' · ')}</p></li>`;
-  }).join('');
-  const tiles = current.tiles.map((entry,index) => {
-    if (current.done.includes(entry.group)) return '';
-    const selected = current.selected.includes(index);
-    return `<button type="button" data-group-tile="${index}" class="${selected?'selected':''}"
-      aria-pressed="${selected}" onclick="tile(${index})">${esc(entry.name)}</button>`;
-  }).join('');
-  $('gamearea').innerHTML = `<h3>Литературная четвёрка</h3>
-    <p>Выбери четыре карточки одного произведения и проверь группу.</p>
-    <label>Подборка <select onchange="startGroup(Number(this.value))">
-      <option value="0" ${current.setIndex === 0 ? 'selected' : ''}>Музыка и искусство</option>
-      <option value="1" ${current.setIndex === 1 ? 'selected' : ''}>Новые произведения</option>
-    </select></label>
-    ${solved?`<ul class="solved-groups" aria-label="Собранные произведения">${solved}</ul>`:''}
-    ${tiles?`<div class="tiles group-tiles" aria-label="Оставшиеся карточки">${tiles}</div>`:''}
-    <p class="group-count">Попытки: ${current.attempts} · Собрано: ${current.done.length}/${current.groups.length}</p>
-    ${current.won?'':`<div class="row"><button type="button" id="check-group" onclick="checkGroup()" ${current.selected.length!==4?'disabled':''}>Проверить группу</button>
-    ${btn('Подсказка','hintGroup()','ghost')}</div>`}
-    <p id="gamefeedback" role="status" tabindex="-1">${esc(current.feedback||'')}</p>`;
-}
-
-function tile(index) {
-  const entry = game.tiles[index];
-  if (!entry || game.done.includes(entry.group)) return;
-  if (game.selected.includes(index)) {
-    game.selected = game.selected.filter(selected => selected !== index);
-  } else if (game.selected.length < 4) {
-    game.selected.push(index);
-  } else {
-    game.feedback = 'Уже выбраны четыре карточки. Проверь группу или сними выделение.';
-    $('gamefeedback').textContent = game.feedback;
-    return;
-  }
-  game.feedback = '';
-  drawGroup();
-  document.querySelector(`[data-group-tile="${index}"]`)?.focus({preventScroll:true});
-}
-
-function checkGroup() {
-  if (game.selected.length !== 4) return;
-  game.attempts++;
-  const group = game.tiles[game.selected[0]].group;
-  if (game.selected.every(index => game.tiles[index].group === group)) {
-    game.done.push(group);
-    game.selected = [];
-    game.feedback = 'Собрано: «' + W[group].title + '».';
-    if (game.done.length === game.groups.length) {
-      win();
-      game.feedback += ' Все группы собраны!';
-    }
-  } else {
-    game.feedback = 'Эти карточки относятся к разным произведениям. Измени выбор и проверь снова.';
-  }
-  drawGroup();
-  ($('check-group')?.disabled ? document.querySelector('[data-group-tile]') : $('check-group'))
-    ?.focus({preventScroll:true});
-}
-
-function hintGroup() {
-  const group = game.groups.find(index => !game.done.includes(index));
-  if (group === undefined) return;
-  const related = game.tiles.filter(entry => entry.group === group);
-  game.feedback = 'В одной группе: ' + related.slice(0,2).map(entry => entry.name).join(' и ') + '. Найди ещё две карточки.';
-  $('gamefeedback').textContent = game.feedback;
-}
-
-function win(){if(!game.won){game.won=true;S.games++;S.gameTypes=[...new Set([...(S.gameTypes||[]),game.i])];persist()}}function startOrder(index) {
-  game.work = index;
-  game.events = W[index].order;
-  game.order = [];
-  game.pool = shuffle(game.events.map((_, i) => i));
-  game.won = false;
-  drawOrder();
-}
-
-function drawOrder() {
-  const work = W[game.work];
-  const complete = game.order.length === game.events.length;
-  $('gamearea').innerHTML = `<h3>Собери сюжет</h3>
-    <select aria-label="Задание на последовательность" onchange="startOrder(Number(this.value))">
-      ${W.map((item, i) => item.order.length ? `<option value="${i}" ${game.work === i ? 'selected' : ''}>${esc(item.title)}</option>` : '').join('')}
-    </select>
-    <p>${esc(work.order_title || 'События произведения')}. Выбери пункты по порядку.</p>
-    <ol>${game.order.map(i => '<li>' + esc(game.events[i]) + '</li>').join('')}</ol>
-    <div class="row">${game.pool.filter(i => !game.order.includes(i)).map(i => btn(esc(game.events[i]), `orderPick(${i})`, 'ghost')).join('')}</div>
-    <p id="gamefeedback" aria-live="polite">${complete ? game.won ? '✓ Верный порядок!' : 'Порядок пока не совпал. Попробуй снова.' : ''}</p>
-    ${btn('Сбросить', `startOrder(${game.work})`, 'ghost')}`;
-}
-
-function orderPick(index) {
-  if (game.order.includes(index)) return;
-  game.order.push(index);
-  if (game.order.length === game.events.length && game.order.every((choice, i) => choice === i)) win();
-  drawOrder();
-}
-let passportOpen = false, passPage = 0;
+function shuffle(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}function win(){if(!game.won){game.won=true;S.games++;S.gameTypes=[...new Set([...(S.gameTypes||[]),game.i])];persist()}}let passportOpen = false, passPage = 0;
 S.notes ??= {};
 S.epochs ??= [];
 S.gameTypes ??= [];
@@ -638,86 +537,6 @@ function timeInfo(index) {
 }
 
 function passportContent(){let n=S.read.length,k=Object.keys(S.words).length;let awards=[['Первое путешествие',n>0],['Хранитель слов',k>=10],['Знаток литературы',S.gameTypes.includes(0)],['Путешественник во времени',S.epochs.length>=4],['Мастер памяти',S.gameTypes.includes(7)],['Хранитель библиотеки',n===W.length]];let content=[`<h2>${esc(S.name||'Гость')}</h2><p>Аватар: ${esc(S.avatar||'Книга')}</p><p>Дата начала: ${esc(S.started)}</p><p>Паспорт № ${esc(S.pid||'LOCAL')}</p><p>Подпись: <i>Arti</i></p>`,`<h2>Литературный прогресс</h2>${[['Произведения',n+' / '+W.length],['Сохранено слов',k],['Изучено слов',Object.values(S.words).filter(x=>x==='Выучено').length],['Завершено игр',S.games],['Исторические досье',S.epochs.length],['Достижения',awards.filter(x=>x[1]).length]].map(([t,v])=>`<p><b>${v}</b> · ${t}</p>`).join('')}`,`<h2>Коллекция печатей</h2><div class="row">${W.map((w,i)=>`<div class="stamp ${S.read.includes(i)?'':'locked'}">✦<br>${esc(w.title)}</div>`).join('')}</div>`,`<h2>Достижения</h2><div class="row">${awards.map(([t,v])=>`<div class="stamp ${v?'':'locked'}">${v?'✦':'○'}<br>${t}</div>`).join('')}</div>`][passPage];return `<div class="passportpaper"><div class="eyebrow">Литературный паспорт · ${passPage+1}/4</div>${content}<div class="row">${btn('← Назад','passPage=Math.max(0,passPage-1);render()','ghost')}${btn('Далее →','passPage=Math.min(3,passPage+1);render()')}${btn('Закрыть','passportOpen=false;render()','ghost')}</div></div>`}
-function startGroup(setIndex) {
-  game.setIndex = setIndex;
-  game.feedback = '';
-  game.attempts = 0;
-  game.selected = [];
-  game.done = [];
-  game.won = false;
-  game.groups = W.flatMap((work, i) => work.group.length ? [i] : []).slice(setIndex * 4, setIndex * 4 + 4);
-  game.tiles = shuffle(game.groups.flatMap(group =>
-    W[group].group.map(i => {
-      const character = W[group].characters[i];
-      const qualifier = character.name === 'Моцарт' ? (group === 0 ? ' · трагедия' : ' · рассказ') :
-        character.kind === 'Место действия' ? ' · образ' : '';
-      return {group, name: character.name + qualifier};
-    })
-  ));
-  drawGroup();
-}
-
-function startGame(index) {
-  game = {i: index, attempts: 0, selected: [], done: []};
-  if (index === 0) {
-    startGroup(0);
-  } else if (index === 2) {
-    startOrder(W[wi].order.length ? wi : 1);
-  } else if (index === 5) {
-    startMatch(-1);
-  } else {
-    memoryMode('words');
-  }
-  $('gamearea').scrollIntoView({block: 'nearest'});
-}
-function startMatch(workIndex) {
-  game.work = workIndex;
-  game.pairs = workIndex < 0 ? [0,1,2,3,4,12].map(i => D[i].slice(0,2)) : W[workIndex].glossary;
-  game.left = shuffle(game.pairs.map((_, i) => i));
-  game.right = shuffle(game.pairs.map((_, i) => i));
-  game.choice = null;
-  game.attempts = 0;
-  game.done = [];
-  game.won = false;
-  drawMatch();
-}
-
-function drawMatch(message = '') {
-  const current = game;
-  $('gamearea').innerHTML = `<h3>Верни слово к жизни</h3>
-    <label>Словарь <select onchange="startMatch(Number(this.value))">
-      <option value="-1" ${current.work === -1 ? 'selected' : ''}>Устаревшие слова</option>
-      ${W.map((work, i) => `<option value="${i}" ${current.work === i ? 'selected' : ''}>${esc(work.title)}</option>`).join('')}
-    </select></label>
-    <p>Выбери слово, затем его значение.</p>
-    <div class="grid"><div>${current.left.filter(i => !current.done.includes(i)).map(i => `<p>${btn(esc(current.pairs[i][0]), `chooseWord(${i})`,
-      current.choice === i ? 'gold' : 'ghost')}</p>`).join('')}</div>
-    <div>${current.right.filter(i => !current.done.includes(i)).map(i => `<p>${btn(esc(current.pairs[i][1]), `matchWord(${i})`, 'ghost')}</p>`).join('')}</div></div>
-    <p>Найдено: ${current.done.length}/${current.pairs.length}</p>
-    <p aria-live="polite">${esc(message)}</p>`;
-}
-
-function chooseWord(index) {
-  if (game.done.includes(index)) return;
-  game.choice = index;
-  drawMatch();
-}
-
-function matchWord(index) {
-  if (game.choice === null || game.done.includes(index)) return;
-  game.attempts++;
-  if (game.choice !== index) {
-    drawMatch('Попробуй другое значение.');
-    return;
-  }
-  game.done.push(index);
-  game.choice = null;
-  if (game.done.length === game.pairs.length) win();
-  drawMatch(game.won ? 'Все пары найдены!' : 'Верно!');
-}
-function memoryMode(mode){game={i:game.i,mode};game.attempts=0;game.done=[];game.selected=[];game.lock=false;game.won=false;let pairs=mode==='saved'?shuffle(Object.keys(S.words).map(entryForSavedWord).filter(Boolean)).slice(0,6).map(d=>d.slice(0,2)):mode==='authors'?W.map(w=>[w.title,w.author]):mode==='portraits'?W.map((w,i)=>['Условный знак автора '+(i+1),w.author]):[0,1,2,3,4,12].map(i=>D[i].slice(0,2));game.cards=shuffle(pairs.flatMap((p,i)=>p.map(t=>({i,t}))));drawMemory()}
-function drawMemory(){let g=game;$('gamearea').innerHTML=`<h3>Карточки памяти</h3><p>Открой две карточки и найди пару.</p><div class="row">${btn('Слова',"memoryMode('words')",'ghost')}${btn('Мои слова',"memoryMode('saved')",'ghost')}${btn('Произведения и авторы',"memoryMode('authors')",'ghost')}</div>${g.cards.length?'':'<p>Сохрани хотя бы одно слово в «Мои слова», чтобы начать повторение.</p>'}<div class="memorygrid">${g.cards.map((c,i)=>{let done=g.done.includes(c.i),open=done||g.selected.includes(i);return `<button class="mem ${open?'reveal':''} ${done?'matched':''}" ${done?'disabled':''} onclick="flip(${i})" aria-label="${open?esc(c.t):'Закрытая карточка '+(i+1)}">${open?esc(c.t):'✦'}</button>`}).join('')}</div><p>Попытки: ${g.attempts} · Пары: ${g.done.length}/${g.cards.length/2}</p><p>${g.won?'Арти: отличная работа!':''}</p>${btn('Новая игра',`memoryMode('${g.mode}')`)}`}
-function flip(i){let g=game;if(g.lock||g.selected.includes(i)||g.done.includes(g.cards[i].i))return;g.selected.push(i);if(g.selected.length===2){g.attempts++;let [a,b]=g.selected;if(g.cards[a].i===g.cards[b].i){g.done.push(g.cards[a].i);g.selected=[];if(g.done.length===g.cards.length/2)win()}else{g.lock=true;setTimeout(()=>{if(game===g){g.selected=[];g.lock=false;if($('gamearea'))drawMemory()}},800)}}drawMemory()}
 
 
 document.addEventListener('keydown', event => {

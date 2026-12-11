@@ -285,3 +285,16 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 44px;
   .dictionary-search { grid-template-columns: 1fr; }
   .dictionary-search > button { justify-self: start; }
 }
+.solved-explain { margin-top: 6px !important; font-size: .92rem; color: var(--nav-ink); }
+.game-controls { margin: 10px 0 4px; align-items: flex-end; }
+.game-controls label { display: flex; flex-direction: column; gap: 4px; }
+.story-line { padding-left: 26px; }
+.story-line li { margin-bottom: 6px; }
+.story-gap { color: var(--gold); font-weight: 650; }
+.story-card { text-align: left; }
+.event-icon { display: inline-block; min-width: 1.4em; }
+.cause-done, .word-found { padding-left: 20px; }
+.cause-done li, .word-found li { margin-bottom: 6px; }
+button.small { min-height: 34px; padding: 4px 10px; font-size: .88rem; margin-left: 8px; }
+.memorygrid.wide { grid-template-columns: repeat(6,minmax(0,1fr)); }
+@media (max-width: 760px) { .memorygrid.wide { grid-template-columns: repeat(3,minmax(0,1fr)); } }
