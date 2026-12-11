@@ -1,0 +1,10 @@
+{
+  "name": "sila-iskusstva-ai",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/dev.mjs",
+    "arti": "node scripts/start-arti.mjs"
+  }
+}

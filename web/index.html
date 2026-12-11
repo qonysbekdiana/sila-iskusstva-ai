@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Литературный музей для 8 класса. Восемь произведений, карты героев, словарь и четыре игры.">
+  <meta name="theme-color" content="#102e26">
+  <title>Сила искусства AI · Литературный музей</title>
+  <link rel="stylesheet" href="fonts/type.css">
+  <link rel="stylesheet" href="museum.css">
+  <link rel="stylesheet" href="mascot.css">
+  <script defer src="museum.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+  <header>
+    <div class="header-start">
+      <button type="button" class="mobile ghost" id="menu-toggle" aria-label="Разделы музея" aria-expanded="false" aria-controls="nav" onclick="toggleNavigation()">☰</button>
+      <strong class="wordmark">✦ Сила искусства AI</strong>
+    </div>
+    <button type="button" id="theme-toggle" class="ghost" onclick="theme()" aria-label="Тёмная тема" aria-pressed="false">◐</button>
+  </header>
+  <aside id="nav" aria-label="Разделы музея"></aside>
+  <main id="main" tabindex="-1"><p>Открываем музей…</p></main>
+</body>
+</html>
