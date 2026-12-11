@@ -1,5 +1,5 @@
 // Игровая комната: четыре игры и расширенный банк заданий из games.json.
-let GB = {boards: [], sequences: {}, causes: {}, memory: {}};
+let GB = {boards: [], sequences: {}, causes: {}, memory: {}, comics: {}};
 fetch('games.json').then(r => r.ok ? r.json() : null).then(bank => { if (bank) GB = bank; }).catch(() => {});
 
 const pickSome = (list, count) => shuffle(list).slice(0, count);
@@ -9,7 +9,7 @@ const gameOptions = (items, current) => items.map(([value, label]) =>
 function startGame(index) {
   game = {i: index, attempts: 0, selected: [], done: []};
   if (index === 0) startGroup(0);
-  else if (index === 2) startOrder(W[wi].order.length ? wi : 4);
+  else if (index === 2) startOrder(comicsFor(wi).length || W[wi].order.length ? wi : 4, 0, 'comic');
   else if (index === 5) startMatch(-1);
   else memoryMode('work');
   $('gamearea').scrollIntoView({block: 'nearest'});
@@ -122,6 +122,8 @@ function hintGroup() {
 
 /* ---------- Собери сюжет ---------- */
 
+const comicsFor = work => (GB.comics || {})[work] || [];
+
 function sequencesFor(work) {
   const own = {title: W[work].order_title || 'События произведения', events: W[work].order.map(text => ['•', text])};
   const bank = GB.sequences[work];
@@ -131,7 +133,14 @@ function sequencesFor(work) {
 
 function startOrder(work, sequence = 0, mode = 'full') {
   const list = sequencesFor(work);
-  if (!list.length) return startOrder(4);
+  if (!list.length && !comicsFor(work).length) return startOrder(4);
+  if (mode === 'comic' && !comicsFor(work).length) mode = 'full';
+  if (mode === 'comic') {
+    const panels = comicsFor(work);
+    Object.assign(game, {work, sequence, mode, panels, won: false, attempts: 0, message: '', picked: null, checked: false});
+    do game.layout = shuffle(panels.map((_, i) => i)); while (game.layout.every((p, i) => p === i));
+    return drawOrder();
+  }
   const chosen = list[Math.min(sequence, list.length - 1)];
   const hasCauses = (GB.causes[work] || []).length > 1;
   if (mode === 'cause' && !hasCauses) mode = 'full';
@@ -158,10 +167,12 @@ function eventChip([icon, text]) {
 function drawOrder() {
   const current = game;
   const list = sequencesFor(current.work);
-  const modes = [['full', 'Полная история'], ['gap', 'Пропущенный кадр']];
+  const modes = [...(comicsFor(current.work).length ? [['comic', 'Комикс']] : []), ['full', 'Полная история'], ['gap', 'Пропущенный кадр']];
   if ((GB.causes[current.work] || []).length > 1) modes.push(['cause', 'Причина и следствие']);
   let body = '';
-  if (current.mode === 'full') {
+  if (current.mode === 'comic') {
+    body = comicBody(current);
+  } else if (current.mode === 'full') {
     const complete = current.order.length === current.events.length;
     body = `<p>Выбери события по порядку. Всего кадров: ${current.events.length}.</p>
       <ol class="story-line">${current.order.map(i => '<li>' + eventChip(current.events[i]) + '</li>').join('')}</ol>
@@ -190,12 +201,126 @@ function drawOrder() {
   $('gamearea').innerHTML = `<h3>Собери сюжет</h3>
     <div class="row game-controls">
       <label>Произведение <select onchange="startOrder(Number(this.value),0,'${current.mode}')">
-        ${gameOptions(W.map((work, i) => [i, work.title]).filter(([i]) => sequencesFor(i).length), current.work)}
+        ${gameOptions(W.map((work, i) => [i, work.title]).filter(([i]) => sequencesFor(i).length || comicsFor(i).length), current.work)}
       </select></label>
-      ${list.length > 1 && current.mode !== 'cause' ? `<label>Задание <select onchange="startOrder(${current.work},Number(this.value),'${current.mode}')">
+      ${list.length > 1 && !['cause', 'comic'].includes(current.mode) ? `<label>Задание <select onchange="startOrder(${current.work},Number(this.value),'${current.mode}')">
         ${gameOptions(list.map((item, i) => [i, item.title]), current.sequence)}</select></label>` : ''}
       <label>Режим <select onchange="startOrder(${current.work},${current.sequence},this.value)">${gameOptions(modes, current.mode)}</select></label>
     </div>${body}`;
+}
+
+/* Комикс: кадры перемешаны, их переставляют перетаскиванием или двумя нажатиями. */
+let comicCaptions = localStorage.getItem('artiComicCaptions') !== 'off';
+
+function comicBody(current) {
+  const panels = current.layout.map((p, pos) => {
+    const panel = current.panels[p];
+    const state = current.checked ? (p === pos ? ' right' : ' wrong') : '';
+    const picked = current.picked === pos ? ' picked' : '';
+    return `<li><button type="button" class="comic-panel${state}${picked}" data-pos="${pos}"
+      aria-label="Место ${pos + 1}: ${esc(panel.caption)}${current.picked === pos ? '. Выбрано' : ''}"
+      onpointerdown="comicDown(event, ${pos})" onclick="comicTap(${pos})">
+      <span class="comic-num" aria-hidden="true">${pos + 1}</span>
+      <img src="${esc(panel.img)}" alt="" draggable="false" loading="lazy" width="800" height="600">
+      ${comicCaptions || current.won ? `<span class="comic-caption">${esc(panel.caption)}</span>` : ''}
+    </button></li>`;
+  }).join('');
+  const right = current.layout.filter((p, i) => p === i).length;
+  return `<p>Кадры комикса перепутались. Перетащи кадр на нужное место или нажми два кадра, чтобы поменять их местами.</p>
+    <ol class="comic-page${current.won ? ' won' : ''}" aria-label="Страница комикса">${panels}</ol>
+    <p id="gamefeedback" role="status">${esc(current.message)}</p>
+    <div class="row">
+      ${current.won ? '' : btn('Проверить порядок', 'comicCheck()')}
+      ${btn(comicCaptions ? 'Без подписей' : 'С подписями', 'comicToggleCaptions()', 'ghost')}
+      ${btn('Перемешать заново', `startOrder(${current.work},0,'comic')`, 'ghost')}
+    </div>
+    <p class="group-count">Проверок: ${current.attempts}${current.checked && !current.won ? ' · На месте: ' + right + ' из ' + current.layout.length : ''}</p>`;
+}
+
+function comicSwap(a, b) {
+  if (a === b || game.won) return;
+  [game.layout[a], game.layout[b]] = [game.layout[b], game.layout[a]];
+  game.picked = null;
+  game.checked = false;
+  game.message = '';
+  drawOrder();
+  document.querySelector(`.comic-panel[data-pos="${b}"]`)?.focus({preventScroll: true});
+}
+
+let comicDrag = null;
+function comicTap(pos) {
+  if (comicDrag?.moved || game.won) return;
+  if (game.picked === null) { game.picked = pos; game.message = 'Теперь нажми кадр, с которым поменять.'; drawOrder(); }
+  else if (game.picked === pos) { game.picked = null; game.message = ''; drawOrder(); }
+  else comicSwap(game.picked, pos);
+  document.querySelector(`.comic-panel[data-pos="${pos}"]`)?.focus({preventScroll: true});
+}
+
+function comicDown(event, pos) {
+  if (game.won || event.button > 0) return;
+  const el = event.currentTarget;
+  comicDrag = {pos, x: event.clientX, y: event.clientY, moved: false, el, ghost: null};
+  const move = e => {
+    const d = comicDrag;
+    if (!d) return;
+    if (!d.moved && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 8) return;
+    if (!d.moved) {
+      d.moved = true;
+      const r = el.getBoundingClientRect();
+      d.ghost = el.cloneNode(true);
+      d.ghost.className = 'comic-panel comic-ghost';
+      Object.assign(d.ghost.style, {width: r.width + 'px', height: r.height + 'px'});
+      d.dx = d.x - r.left; d.dy = d.y - r.top;
+      document.body.appendChild(d.ghost);
+      el.classList.add('dragging');
+    }
+    e.preventDefault();
+    d.ghost.style.transform = `translate(${e.clientX - d.dx}px, ${e.clientY - d.dy}px) rotate(-2deg)`;
+    document.querySelectorAll('.comic-panel.over').forEach(n => n.classList.remove('over'));
+    comicTarget(e)?.classList.add('over');
+  };
+  const up = e => {
+    window.removeEventListener('pointermove', move);
+    window.removeEventListener('pointerup', up);
+    window.removeEventListener('pointercancel', up);
+    const d = comicDrag;
+    if (!d) return;
+    d.ghost?.remove();
+    el.classList.remove('dragging');
+    const target = d.moved && e.type === 'pointerup' ? comicTarget(e) : null;
+    if (target) comicSwap(d.pos, Number(target.dataset.pos));
+    else document.querySelectorAll('.comic-panel.over').forEach(n => n.classList.remove('over'));
+    setTimeout(() => { comicDrag = null; }, 0);
+  };
+  window.addEventListener('pointermove', move, {passive: false});
+  window.addEventListener('pointerup', up);
+  window.addEventListener('pointercancel', up);
+}
+
+function comicTarget(e) {
+  const node = document.elementFromPoint(e.clientX, e.clientY)?.closest('.comic-panel:not(.comic-ghost)');
+  return node && Number(node.dataset.pos) !== comicDrag.pos ? node : null;
+}
+
+function comicCheck() {
+  game.attempts++;
+  game.checked = true;
+  game.picked = null;
+  const right = game.layout.filter((p, i) => p === i).length;
+  if (right === game.layout.length) {
+    win();
+    game.won = true;
+    game.message = '✓ Комикс собран! Все ' + right + ' кадров на своих местах.';
+  } else {
+    game.message = 'На своих местах ' + right + ' из ' + game.layout.length + ' кадров. Зелёные стоят верно, красные нужно переставить.';
+  }
+  drawOrder();
+}
+
+function comicToggleCaptions() {
+  comicCaptions = !comicCaptions;
+  localStorage.setItem('artiComicCaptions', comicCaptions ? 'on' : 'off');
+  drawOrder();
 }
 
 function orderPick(index) {

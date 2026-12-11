@@ -489,5 +489,343 @@
         "Автор"
       ]
     ]
+  },
+  "comics": {
+    "0": [
+      {
+        "img": "comics/mozart-01.webp",
+        "caption": "Сальери размышляет о своём пути в музыке"
+      },
+      {
+        "img": "comics/mozart-02.webp",
+        "caption": "Сальери вспоминает годы упорного труда"
+      },
+      {
+        "img": "comics/mozart-03.webp",
+        "caption": "Сальери признаётся себе в зависти"
+      },
+      {
+        "img": "comics/mozart-04.webp",
+        "caption": "Моцарт приводит слепого скрипача"
+      },
+      {
+        "img": "comics/mozart-05.webp",
+        "caption": "Скрипач играет, Моцарт смеётся"
+      },
+      {
+        "img": "comics/mozart-06.webp",
+        "caption": "Сальери прогоняет скрипача"
+      },
+      {
+        "img": "comics/mozart-07.webp",
+        "caption": "Моцарт играет новое сочинение"
+      },
+      {
+        "img": "comics/mozart-08.webp",
+        "caption": "Сальери достаёт яд — подарок Изоры"
+      },
+      {
+        "img": "comics/mozart-09.webp",
+        "caption": "В трактире Сальери бросает яд в стакан"
+      },
+      {
+        "img": "comics/mozart-10.webp",
+        "caption": "Моцарт играет Реквием, Сальери плачет"
+      }
+    ],
+    "1": [
+      {
+        "img": "comics/cook-01.webp",
+        "caption": "Зимний вечер на окраине Вены"
+      },
+      {
+        "img": "comics/cook-02.webp",
+        "caption": "Слепой повар и его дочь Мария"
+      },
+      {
+        "img": "comics/cook-03.webp",
+        "caption": "Повар просит позвать прохожего, чтобы исповедаться"
+      },
+      {
+        "img": "comics/cook-04.webp",
+        "caption": "Мария приводит незнакомца"
+      },
+      {
+        "img": "comics/cook-05.webp",
+        "caption": "Повар признаётся в поступке ради больной жены Марты"
+      },
+      {
+        "img": "comics/cook-06.webp",
+        "caption": "Гость успокаивает старика"
+      },
+      {
+        "img": "comics/cook-07.webp",
+        "caption": "Повар мечтает снова увидеть день встречи с Мартой"
+      },
+      {
+        "img": "comics/cook-08.webp",
+        "caption": "Гость садится за клавесин"
+      },
+      {
+        "img": "comics/cook-09.webp",
+        "caption": "Под музыку повар видит молодость и Марту"
+      },
+      {
+        "img": "comics/cook-10.webp",
+        "caption": "Гость называет себя: Моцарт"
+      }
+    ],
+    "2": [
+      {
+        "img": "comics/house-01.webp",
+        "caption": "Майское утро: цветут абрикосы, поёт славка"
+      },
+      {
+        "img": "comics/house-02.webp",
+        "caption": "Воркует горлица, в росе качается трава"
+      },
+      {
+        "img": "comics/house-03.webp",
+        "caption": "Сосед поливает грядки, рядом внук"
+      },
+      {
+        "img": "comics/house-04.webp",
+        "caption": "Гудят пчёлы, в небе перекликаются птицы"
+      },
+      {
+        "img": "comics/house-05.webp",
+        "caption": "Воспоминание о филармонии: поёт великий бас"
+      },
+      {
+        "img": "comics/house-06.webp",
+        "caption": "Воспоминание о Москве: Большой театр, балет"
+      },
+      {
+        "img": "comics/house-07.webp",
+        "caption": "Неделю идут тёплые дожди, краснеют вишни"
+      },
+      {
+        "img": "comics/house-08.webp",
+        "caption": "Утренняя луна тает в небе"
+      },
+      {
+        "img": "comics/house-09.webp",
+        "caption": "Воспоминание о музеях и картинах"
+      },
+      {
+        "img": "comics/house-10.webp",
+        "caption": "Утро: рассказчик обливается холодной водой"
+      }
+    ],
+    "3": [
+      {
+        "img": "comics/kuyshi-01.webp",
+        "caption": "Ставка хана на берегу Баканаса"
+      },
+      {
+        "img": "comics/kuyshi-02.webp",
+        "caption": "Молодой кюйши приезжает на той"
+      },
+      {
+        "img": "comics/kuyshi-03.webp",
+        "caption": "Его домбра завораживает хана и гостей"
+      },
+      {
+        "img": "comics/kuyshi-04.webp",
+        "caption": "Карашаш требует отдать ей музыканта"
+      },
+      {
+        "img": "comics/kuyshi-05.webp",
+        "caption": "Кюйши становится пленником в её юрте"
+      },
+      {
+        "img": "comics/kuyshi-06.webp",
+        "caption": "В нём просыпается любовь, но между ними сословная стена"
+      },
+      {
+        "img": "comics/kuyshi-07.webp",
+        "caption": "Кюйши мечтает унести Карашаш за Алатау"
+      },
+      {
+        "img": "comics/kuyshi-08.webp",
+        "caption": "Сапака обвиняют в оскорблении Карашаш"
+      },
+      {
+        "img": "comics/kuyshi-09.webp",
+        "caption": "Карашаш щадит Сапака и отпускает его к отцу Алимкулу"
+      },
+      {
+        "img": "comics/kuyshi-10.webp",
+        "caption": "Карашаш отпускает кюйши на волю"
+      }
+    ],
+    "4": [
+      {
+        "img": "comics/chuchelo-01.webp",
+        "caption": "Лена приходит в новый класс"
+      },
+      {
+        "img": "comics/chuchelo-02.webp",
+        "caption": "Одноклассники дают Лене обидное прозвище"
+      },
+      {
+        "img": "comics/chuchelo-03.webp",
+        "caption": "Лена надеется на дружбу с Димой Сомовым"
+      },
+      {
+        "img": "comics/chuchelo-04.webp",
+        "caption": "Класс самовольно пропускает урок"
+      },
+      {
+        "img": "comics/chuchelo-05.webp",
+        "caption": "Поездка в Москву срывается"
+      },
+      {
+        "img": "comics/chuchelo-06.webp",
+        "caption": "Лена берёт вину на себя"
+      },
+      {
+        "img": "comics/chuchelo-07.webp",
+        "caption": "Одноклассники объявляют Лене бойкот"
+      },
+      {
+        "img": "comics/chuchelo-08.webp",
+        "caption": "Одноклассники сжигают чучело"
+      },
+      {
+        "img": "comics/chuchelo-09.webp",
+        "caption": "Правда раскрывается"
+      },
+      {
+        "img": "comics/chuchelo-10.webp",
+        "caption": "Лена с дедушкой уезжают из города"
+      }
+    ],
+    "5": [
+      {
+        "img": "comics/sirota-01.webp",
+        "caption": "Касым теряет родителей"
+      },
+      {
+        "img": "comics/sirota-02.webp",
+        "caption": "Мальчика растит бабушка"
+      },
+      {
+        "img": "comics/sirota-03.webp",
+        "caption": "Бабушка умирает"
+      },
+      {
+        "img": "comics/sirota-04.webp",
+        "caption": "Касыма забирает к себе Иса"
+      },
+      {
+        "img": "comics/sirota-05.webp",
+        "caption": "Иса присваивает скот Касыма"
+      },
+      {
+        "img": "comics/sirota-06.webp",
+        "caption": "В новой семье Касыма обижают, вся работа на нём"
+      },
+      {
+        "img": "comics/sirota-07.webp",
+        "caption": "Касым одинок в ауле"
+      },
+      {
+        "img": "comics/sirota-08.webp",
+        "caption": "Ночью Касым уходит искать могилы родителей"
+      },
+      {
+        "img": "comics/sirota-09.webp",
+        "caption": "В степи его встречают трое всадников"
+      },
+      {
+        "img": "comics/sirota-10.webp",
+        "caption": "Гроза: всадники находят мальчика у дерева"
+      }
+    ],
+    "6": [
+      {
+        "img": "comics/baluan-01.webp",
+        "caption": "Детство Нурмагамбета у озера Кайракты"
+      },
+      {
+        "img": "comics/baluan-02.webp",
+        "caption": "Царские власти выселяют аул"
+      },
+      {
+        "img": "comics/baluan-03.webp",
+        "caption": "Юноша прославился силой и песнями"
+      },
+      {
+        "img": "comics/baluan-04.webp",
+        "caption": "На поминках Токсанбая он побеждает Туйе балуана"
+      },
+      {
+        "img": "comics/baluan-05.webp",
+        "caption": "Галия дарит ему халат"
+      },
+      {
+        "img": "comics/baluan-06.webp",
+        "caption": "На ярмарке Балуан снова встречает Галию"
+      },
+      {
+        "img": "comics/baluan-07.webp",
+        "caption": "Арест и побег из тюрьмы"
+      },
+      {
+        "img": "comics/baluan-08.webp",
+        "caption": "Схватка с Кароном"
+      },
+      {
+        "img": "comics/baluan-09.webp",
+        "caption": "Годы в Семиречье"
+      },
+      {
+        "img": "comics/baluan-10.webp",
+        "caption": "1916 год: Балуан призывает казахов объединиться"
+      }
+    ],
+    "7": [
+      {
+        "img": "comics/zemlya-01.webp",
+        "caption": "Поэту предлагают написать стихи о полёте"
+      },
+      {
+        "img": "comics/zemlya-02.webp",
+        "caption": "12 апреля 1961 года: человек летит в космос"
+      },
+      {
+        "img": "comics/zemlya-03.webp",
+        "caption": "Мир узнаёт о полёте"
+      },
+      {
+        "img": "comics/zemlya-04.webp",
+        "caption": "Степь, ветер и небо Казахстана"
+      },
+      {
+        "img": "comics/zemlya-05.webp",
+        "caption": "Человек строит и созидает мир"
+      },
+      {
+        "img": "comics/zemlya-06.webp",
+        "caption": "Влюблённые под звёздами"
+      },
+      {
+        "img": "comics/zemlya-07.webp",
+        "caption": "Мысли о Циолковском и Эйнштейне"
+      },
+      {
+        "img": "comics/zemlya-08.webp",
+        "caption": "Ладонь на камне — символ памяти"
+      },
+      {
+        "img": "comics/zemlya-09.webp",
+        "caption": "Человечество — один род"
+      },
+      {
+        "img": "comics/zemlya-10.webp",
+        "caption": "Земля кланяется человеку"
+      }
+    ]
   }
 }

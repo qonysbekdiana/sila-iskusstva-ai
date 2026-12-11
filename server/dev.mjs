@@ -17,7 +17,7 @@ const mime = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8',
   '.woff2': 'font/woff2', '.ttf':'font/ttf', '.txt':'text/plain; charset=utf-8',
-  '.svg': 'image/svg+xml'
+  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png'
 };
 const port = Number(process.env.PORT || 8766);
 const server = createServer(async (incoming, outgoing) => {
