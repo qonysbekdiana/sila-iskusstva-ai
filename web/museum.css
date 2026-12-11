@@ -150,6 +150,10 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 44px;
 .map-node.related, .map-link.related { border-color: #a58349; background: color-mix(in srgb, var(--gold) 17%, var(--card)); }
 .map-node[aria-pressed="true"], .map-link[aria-pressed="true"] { background: var(--green); color: var(--light); border-color: var(--gold); }
 .dark .map-node[aria-pressed="true"], .dark .map-link[aria-pressed="true"] { background: #415d4a; }
+@media (hover: hover) and (pointer: fine) {
+  button.map-node.ghost[aria-pressed="true"]:hover:not(:disabled), button.map-link.ghost[aria-pressed="true"]:hover:not(:disabled) { background: #1f4d40; color: var(--light); }
+  .dark button.map-node.ghost[aria-pressed="true"]:hover:not(:disabled), .dark button.map-link.ghost[aria-pressed="true"]:hover:not(:disabled) { background: #4b6a55; }
+}
 .map-detail { position: sticky; top: calc(var(--header-height) + 16px); }
 
 .gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(140px,100%),1fr)); gap: 12px; margin-block: 18px; }
