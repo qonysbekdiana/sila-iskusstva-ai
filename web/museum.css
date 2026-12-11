@@ -328,3 +328,54 @@ button.match-card.wrong { border-color: #b5523b; background: #f7e1da; color: #5a
 @media (prefers-reduced-motion: reduce) { button.match-card, .match-progress span { transition: none; } button.match-card.wrong { animation: none; } }
 .match-hint { margin: 12px 0; font-weight: 600; }
 @media (max-width: 600px) { .match-board { column-gap: 28px; } button.match-card { min-height: 54px; padding: 8px 10px; font-size: .95rem; } }
+/* Кабинет Арти */
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.arti-title { margin-bottom: 18px; }
+.arti-room { display: grid; grid-template-columns: minmax(230px, 290px) minmax(0, 1fr); gap: 20px; align-items: stretch; }
+.arti-card { display: flex; flex-direction: column; gap: 12px; padding: 26px 22px; border: 1px solid var(--gold); border-radius: 14px; color: var(--hero-ink); background: radial-gradient(ellipse at 50% 12%, #52715a, #153b30 68%); }
+.arti-avatar { display: flex; justify-content: center; margin-bottom: 4px; }
+.arti-avatar .mascot { width: clamp(120px, 14vw, 170px); }
+.arti-card h2 { color: var(--hero-ink); font-size: clamp(1.6rem, 2.2vw, 2rem); }
+.arti-card > p { margin: 0; }
+.arti-card .arti-status { display: flex; align-items: center; gap: 8px; padding-bottom: 12px; border-bottom: 1px solid #9d865a; }
+.arti-dot { width: 9px; height: 9px; border-radius: 50%; background: #c9b98f; }
+.arti-dot.on { background: #8fd18a; box-shadow: 0 0 0 3px #8fd18a33; }
+.arti-book { display: grid; gap: 2px; padding: 12px 14px; border-radius: 10px; background: #fff0ce14; border: 1px solid #9d865a66; }
+.arti-book small { color: var(--gold-button); font-weight: 650; }
+.arti-book strong { font: 650 1.1rem/1.25 var(--heading); }
+.arti-book span { font-size: .92rem; opacity: .85; }
+.arti-tips { margin: 0; padding-left: 18px; font-size: .92rem; line-height: 1.45; opacity: .92; }
+.arti-tips li { margin-bottom: 4px; }
+.arti-card .arti-clear { margin-top: auto; color: var(--hero-ink); border-color: #9d865a; background: #fff0ce0b; }
+.arti-panel { display: flex; flex-direction: column; min-width: 0; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.arti-panel .arti-work { margin: 0 0 12px; }
+.arti-panel .arti-work select { min-width: min(280px, 100%); }
+.arti-panel .arti-prompts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.arti-panel .arti-prompts button { width: 100%; }
+.arti-panel .chat { flex: 1; height: clamp(320px, 50vh, 560px); max-height: none; min-height: 0; background: var(--paper); border-radius: 12px; padding: 16px; }
+.arti-panel .bubble { max-width: 82%; padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: var(--card); box-shadow: 0 1px 0 var(--line); }
+.arti-panel .bubble.user { border-radius: 14px 14px 4px 14px; background: #315b49; border-color: #315b49; }
+.arti-panel .bubble strong { color: var(--gold-ink, #8a6a32); }
+.arti-panel .bubble.user strong { color: var(--gold-button); }
+.dark .arti-panel .bubble strong { color: var(--gold-button); }
+.chat-wait { display: flex; align-items: center; gap: 8px; margin: 0; font-size: .92rem; }
+.typing { display: inline-flex; gap: 4px; }
+.typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: typing 1s infinite ease-in-out; }
+.typing i:nth-child(2) { animation-delay: .15s; } .typing i:nth-child(3) { animation-delay: .3s; }
+@keyframes typing { 0%, 80%, 100% { opacity: .3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .typing i { animation: none; } }
+.arti-panel .arti-form { margin-top: 12px; }
+.arti-panel .arti-compose { padding: 6px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.arti-panel .arti-compose input { border: 0; background: transparent; }
+@media (max-width: 900px) {
+  .arti-room { grid-template-columns: 1fr; }
+  .arti-card { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; align-items: center; padding: 18px; }
+  .arti-avatar { grid-row: span 3; margin: 0; }
+  .arti-avatar .mascot { width: 92px; }
+  .arti-card .arti-status, .arti-book, .arti-tips, .arti-card .arti-clear { grid-column: 1 / -1; }
+  .arti-tips { display: none; }
+  .arti-panel .chat { height: 58vh; }
+  .arti-panel .arti-prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .arti-panel .arti-prompts button { font-size: .86rem; padding-inline: 8px; }
+  .arti-panel .bubble { max-width: 92%; }
+}

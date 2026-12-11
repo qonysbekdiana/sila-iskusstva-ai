@@ -385,24 +385,38 @@ let artiStatusRequest = null;
 
 function artiView() {
   const status = artiReady === null ? 'Проверяю подключение' : artiReady ? 'Gemini подключён' : 'Учебные справки доступны';
-  return `<section class="arti-heading">
-    <div><h1>Диалог с Арти</h1><p>Спроси о сюжете, героях или значении слова.</p><p class="arti-status" id="arti-status" role="status">${status}</p></div>
-    ${mascot('ai')}
-  </section>
-  <div class="arti-work"><label for="workselect">Произведение</label>${selectWork()}</div>
-  <div class="arti-prompts" aria-label="Быстрые справки">${artiPrompts.map((label,i)=>btn(label,`askArti(${i})`,'ghost')).join('')}</div>
-  <div class="chat" id="chat" role="log" aria-label="Переписка с Арти" aria-live="polite">
-    ${S.chat.map(([role,message,kind]) => `<article class="bubble ${role==='user'?'user':''}"><strong>${role==='user'?'Ты':kind==='gemini'?'Арти · Gemini':'Арти · справка'}</strong><p>${esc(message)}</p></article>`).join('') ||
-      '<p class="chat-empty">Выбери готовый вопрос или задай свой. Для разбора слова добавь предложение, в котором оно встречается.</p>'}
-    ${artiPending ? '<p class="chat-wait" role="status">Арти готовит ответ…</p>' : ''}
-  </div>
-  <p id="arti-notice" role="status">${esc(artiNotice)}</p>
-  <form class="arti-form" onsubmit="event.preventDefault();askArti(-1)">
-    <label for="question">Твой вопрос</label>
-    <div class="arti-compose"><input id="question" maxlength="700" autocomplete="off" placeholder="Например, зачем Лена берёт вину на себя?" value="${esc(artiDraft)}" oninput="artiDraft=this.value">
-    <button type="submit" ${artiPending?'disabled':''}>Отправить</button></div>
-    <button class="text-button" type="button" onclick="clearArti()">Очистить диалог</button>
-  </form>`;
+  const work = W[wi];
+  const bubbles = S.chat.map(([role,message,kind]) => `<article class="bubble ${role==='user'?'user':''}"><strong>${role==='user'?'Ты':kind==='gemini'?'✦ Арти · Gemini':'✦ Арти · справка'}</strong><p>${esc(message)}</p></article>`).join('');
+  return `<section class="section-head arti-title"><h1>Кабинет Арти</h1><p>Твой личный литературный помощник</p></section>
+  <div class="arti-room">
+    <section class="arti-card" aria-label="Арти">
+      <div class="arti-avatar">${mascot('ai')}</div>
+      <h2>Привет! Я Арти.</h2>
+      <p>Давай исследовать литературу вместе.</p>
+      <p class="arti-status" id="arti-status" role="status"><span class="arti-dot ${artiReady?'on':''}" aria-hidden="true"></span>${status}</p>
+      <div class="arti-book"><small>Сейчас изучаем</small><strong>${esc(work.title)}</strong><span>${esc(work.author)}</span></div>
+      <ul class="arti-tips">
+        <li>Кнопки дают готовую справку из карточки.</li>
+        <li>Свой вопрос Арти разберёт с помощью Gemini.</li>
+        <li>Для слова добавь предложение, где оно встречается.</li>
+      </ul>
+      <button class="ghost arti-clear" type="button" onclick="clearArti()">Очистить диалог</button>
+    </section>
+    <section class="arti-panel" aria-label="Диалог с Арти">
+      <div class="arti-work"><label for="workselect">Произведение</label>${selectWork()}</div>
+      <div class="arti-prompts" aria-label="Быстрые справки">${artiPrompts.map((label,i)=>btn(label,`askArti(${i})`,'ghost')).join('')}</div>
+      <div class="chat" id="chat" role="log" aria-label="Переписка с Арти" aria-live="polite">
+        ${bubbles || `<article class="bubble arti-hello"><strong>✦ Арти</strong><p>Что сегодня изучаем? Выбери готовый вопрос или напиши свой.</p></article>`}
+        ${artiPending ? '<p class="chat-wait" role="status"><span class="typing" aria-hidden="true"><i></i><i></i><i></i></span> Арти готовит ответ…</p>' : ''}
+      </div>
+      <p id="arti-notice" role="status">${esc(artiNotice)}</p>
+      <form class="arti-form" onsubmit="event.preventDefault();askArti(-1)">
+        <label for="question" class="visually-hidden">Твой вопрос</label>
+        <div class="arti-compose"><input id="question" maxlength="700" autocomplete="off" placeholder="Твой вопрос… Например, зачем Лена берёт вину на себя?" value="${esc(artiDraft)}" oninput="artiDraft=this.value">
+        <button type="submit" ${artiPending?'disabled':''}>Отправить</button></div>
+      </form>
+    </section>
+  </div>`;
 }
 
 async function checkArti() {
