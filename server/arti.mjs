@@ -1,10 +1,8 @@
-import works from '../web/works.json' with { type: 'json' };
-
 export const model = 'gemini-3.5-flash-lite';
 const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const maxBodyBytes = 12_288;
 const maxMessageLength = 700;
-const books = new Map(works.map((work) => [work.title, work]));
+
 
 function json(value, status = 200, headers = {}) {
   return Response.json(value, { status, headers: { 'Cache-Control': 'no-store', ...headers } });
@@ -50,7 +48,12 @@ function previousTurns(history) {
     .map(({role, text}) => ({ role, parts: [{ text: text.slice(0, maxMessageLength) }] }));
 }
 
-export async function handleArti(request, env = {}, fetchGemini = fetch) {
+export function createArtiHandler(works) {
+  const books = new Map(works.map((work) => [work.title, work]));
+  return (request, env = {}, fetchGemini = fetch) => answerArti(request, env, books, fetchGemini);
+}
+
+async function answerArti(request, env, books, fetchGemini) {
   if (request.method === 'GET') return json({ available: Boolean(env.GEMINI_API_KEY?.trim()), model });
   if (request.method !== 'POST') return json({error:'Метод недоступен.'}, 405, {Allow:'GET, POST'});
   const origin = request.headers.get('origin');

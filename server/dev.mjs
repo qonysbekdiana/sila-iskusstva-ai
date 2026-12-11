@@ -4,7 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { Readable } from 'node:stream';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { handleArti } from './arti.mjs';
+import works from '../web/works.json' with { type: 'json' };
+import { createArtiHandler } from './arti.mjs';
+
+const handleArti = createArtiHandler(works);
 
 const root = fileURLToPath(new URL('../web', import.meta.url));
 const localEnv = new URL('../.env', import.meta.url);
