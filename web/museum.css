@@ -184,7 +184,15 @@ footer { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 44px;
 .tiles, .memorygrid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 8px; margin: 15px 0; }
 .tiles button { min-height: 66px; color: var(--ink); background: var(--card); border: 1px solid var(--line); padding-inline: 7px; overflow-wrap: anywhere; }
 .tiles button.selected { background: var(--gold-button); color: #23372b; }
-.tiles button.done { color: var(--light); background: #37624d; }
+
+.solved-groups { display: grid; gap: 8px; margin: 15px 0; padding: 0; list-style: none; }
+.solved-group { padding: 12px 16px; border: 1px solid var(--gold); border-radius: 8px; background: var(--green); color: var(--light); }
+.solved-group h4 { margin: 0 0 3px; font: 650 1.1rem/1.25 var(--heading); }
+.solved-group p { margin: 0; overflow-wrap: anywhere; }
+.group-count { margin-top: 12px; }
+@media (min-width: 470px) {
+  .tiles.group-tiles { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
 .mem { min-height: 86px; border: 2px double var(--gold); padding: 5px; overflow-wrap: anywhere; }
 .mem.reveal { background: #f4e9d5; color: #263b30; }
 .mem.matched { background: #d9e6c9; color: #263b30; opacity: 1; }
