@@ -138,7 +138,7 @@ function showMapItem(type, index) {
 function render(enter=false){nav();let w=W[wi],out='';switch(page){case 'home':
     out = `<section class="hero home-hero">
       <div class="hero-copy">
-        <p class="hero-kicker">Литература · 8 класс</p>
+        <p class="hero-kicker">Литература · студенческий проект</p>
         <h1>Музей, где<br>оживают книги</h1>
         <p>Открой одно из восьми произведений, разберись в поступках героев и проверь себя в литературных играх.</p>
         <div class="row">
@@ -163,7 +163,7 @@ function render(enter=false){nav();let w=W[wi],out='';switch(page){case 'home':
     </section>`;
     break;
   case 'library':
-    out = `<section class="section-head"><h1>Виртуальная библиотека</h1><p>Восемь произведений для 8 класса</p></section>
+    out = `<section class="section-head"><h1>Виртуальная библиотека</h1><p>Восемь произведений из программы 8 класса</p></section>
       <label class="book-search">Название или автор<input id="booksearch" type="search" placeholder="Найти произведение" oninput="filterBooks()"></label>
       <p class="search-count" id="book-count" role="status">${W.length} произведений</p>
       <div class="shelf" id="shelf">${books()}</div>`;
@@ -193,7 +193,7 @@ case 'time':out=guide('Машина времени','Открой историч
 case 'dict':out=dictionaryView();break;case 'words':out=savedWordsView();break;case 'day':out=letterView();break;case 'games':out=guide('Игровая комната','Четыре настольные игры литературного клуба.')+`<div class="gameclub">${['Литературная четвёрка','Собери сюжет','Верни слово к жизни','Карточки памяти'].map((t,i)=>`<button class="gamebox" onclick="startGame(${[0,2,5,7][i]})"><span class="gameart">${['▦','≋','⚿','▧'][i]}</span><h3>${t}</h3><small>${['Объедини героев','Восстанови события','Соедини слова и значения','Найди все пары'][i]}</small></button>`).join('')}</div><div id="gamearea" class="panel">Выбери игру.</div>`;break;
 case 'ai':out=artiView();break;
 case 'passport':out=guide('Литературный паспорт','Печати и достижения за реальные действия.')+`<div id="passportbody">${passportOpen?passportContent():`<button class="passportcover" onclick="passportOpen=true;render()"><span>СИЛА ИСКУССТВА AI</span><div class="crest">✦</div><h2>Литературный<br>паспорт</h2><small>Открыть документ →</small></button>`}</div>`;break;
-} $('main').innerHTML=`<div class="screen-content${enter?' screen-enter':''}">${out}</div>`+'<footer class="muted">Сила искусства AI · Интерактивный прототип · 8 класс · Литература для 8 класса</footer>';}
+} $('main').innerHTML=`<div class="screen-content${enter?' screen-enter':''}">${out}</div>`+'<footer class="muted">Сила искусства AI · Учебный проект студентов 3 курса · Произведения из программы 8 класса · Арти с Gemini только для студентов, 18+</footer>';}
 function books(query = '') {
   return W.map((work, index) => {
     if (!(work.title + ' ' + work.author).toLowerCase().includes(query)) return '';
